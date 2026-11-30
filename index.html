@@ -1874,6 +1874,35 @@
             color: var(--muted);
         }
         .ai-stat b { font-weight: 700; color: var(--ink); }
+        /* AI BUILDER detail page */
+        .ai-perf__stats.ai-bd__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: -10px 0 -8px; }
+        .ai-rm__sec .ai-bd__stats > div { border-top: 0; }
+        .ai-bd__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; max-width: 960px; margin: 16px 0 0; }
+        .ai-bd__shots figure { grid-column: 1 / -1; margin: 0; }
+        .ai-bd__shots figure.is-half { grid-column: span 1; }
+        .ai-bd__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
+        .ai-bd__shots figcaption { margin-top: 8px; font-size: var(--fs-role); line-height: 1.5; color: var(--muted); word-break: keep-all; }
+        .ai-bd__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 36px); max-width: 960px; margin: 16px 0 0; }
+        .ai-bd__points > div { padding: 11px 0 12px; border-top: 1px solid var(--line); }
+        .ai-bd__points dt { font-size: var(--fs-label); font-weight: 700; color: var(--ink); }
+        .ai-bd__points dd { margin: 4px 0 0; font-size: var(--fs-label); line-height: 1.65; color: var(--muted); word-break: keep-all; }
+        .ai-bd__flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 960px; margin: 16px 0 0; padding: 0; list-style: none; }
+        .ai-bd__flow li { display: flex; flex-direction: column; gap: 5px; padding: 12px 12px 14px; border: 1px solid var(--line); border-radius: 12px; word-break: keep-all; }
+        .ai-bd__flow small { font-size: var(--fs-role); letter-spacing: 0.06em; color: var(--muted); }
+        .ai-bd__flow strong { font-size: var(--fs-label); line-height: 1.45; color: var(--ink); }
+        .ai-bd__flow span { font-size: var(--fs-role); color: var(--muted); overflow-wrap: anywhere; }
+        .ai-bd__tool { max-width: 960px; margin-top: clamp(32px, 5vw, 52px); }
+        .ai-rm__sec .ai-bd__tool .ai-bd__no { margin: 0 0 6px; font-size: var(--fs-role); letter-spacing: 0.12em; color: var(--muted); }
+        .ai-bd__tool h4 { margin: 0 0 8px; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
+        .ai-rm__sec .ai-bd__tool .ai-bd__lead { max-width: 72ch; }
+        @media (max-width: 900px) {
+            .ai-bd__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .ai-perf__stats.ai-bd__stats { grid-template-columns: minmax(0, 1fr); margin: -8px 0; }
+            .ai-bd__shots figure.is-half { grid-column: 1 / -1; }
+            .ai-bd__points { grid-template-columns: minmax(0, 1fr); }
+        }
         /* CONTENT PERFORMANCE */
         .ai-perf__lead { color: var(--muted) !important; margin-bottom: 4px !important; }
         .ai-perf__stats {
@@ -2274,7 +2303,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js" defer></script>
+    <script src="ai-works-data.js?v=ai-builder" defer></script>
     <script src="brand-concepts-data.js" defer></script>
     <script>
         var SECTIONS = [
@@ -2811,7 +2840,7 @@
         /* all items of a group, as HTML strings (first = representative work) */
         function aiGroupItems(g, bare) {
             var D = window.AI_WORKS, items = [];
-            if (g.brandLab) return items;
+            if (g.brandLab || g.builder) return items;
             if (g.subgroups) {
                 g.subgroups.forEach(function (sg) { items = items.concat(aiGroupItems(sg, bare)); });
             } else if (g.projects) {
@@ -2845,7 +2874,7 @@
             var D = window.AI_WORKS, root = document.getElementById("aiWorks");
             if (!D || !root) return;
             var html = '<div class="ai-creator-text"><h2>' + aiEsc(D.title) + "</h2><p>" + aiEsc(D.intro) + "</p></div>";
-            html += '<div class="ai-groups" style="--ai-cols:' + Math.min(D.groups.length, 5) + '">';
+            html += '<div class="ai-groups" style="--ai-cols:' + Math.min(D.groups.length, 6) + '">';
             D.groups.forEach(function (g) {
                 var items = aiGroupItems(g, true);
                 html += '<section class="ai-block ai-group" aria-label="' + aiEsc(g.title) + '">' +
@@ -2902,6 +2931,37 @@
                 if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener("resize", fit);
             });
         }
+        /* AI BUILDER: program case study (screens + short feature list per tool) */
+        function aiShots(shots) {
+            if (!shots || !shots.length) return "";
+            return '<div class="ai-bd__shots">' + shots.map(function (s) {
+                return '<figure' + (s.half ? ' class="is-half"' : "") + '><a href="' + aiEsc(s.src) + '" target="_blank" rel="noopener" title="새 창에서 크게 보기">' +
+                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(s.caption) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></a>' +
+                    "<figcaption>" + aiEsc(s.caption) + "</figcaption></figure>";
+            }).join("") + "</div>";
+        }
+        function aiPoints(points) {
+            return '<dl class="ai-bd__points">' + (points || []).map(function (p) {
+                return "<div><dt>" + aiEsc(p[0]) + "</dt><dd>" + aiEsc(p[1]) + "</dd></div>";
+            }).join("") + "</dl>";
+        }
+        function aiBuilder(B) {
+            function no(n) { return (n < 9 ? "0" : "") + (n + 1); }
+            var html = '<section class="ai-rm__sec ai-perf"><dl class="ai-perf__stats ai-bd__stats">' + B.stats.map(function (s) {
+                return "<div><dt>" + aiEsc(s.value) + "</dt><dd>" + aiEsc(s.label) + "</dd></div>";
+            }).join("") + "</dl></section>";
+            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.hub.title) + "</h3><p>" + aiEsc(B.hub.lead) + "</p>" + aiShots(B.hub.shots) + aiPoints(B.hub.points) + "</section>";
+            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.flowTitle) + "</h3><p>" + aiEsc(B.flowLead) + "</p>" +
+                '<ol class="ai-bd__flow">' + B.tools.map(function (t, n) {
+                    return "<li><small>" + no(n) + " · " + aiEsc(t.step) + "</small><strong>" + aiEsc(t.name) + "</strong><span>" + aiEsc(t.app) + "</span></li>";
+                }).join("") + "</ol>" +
+                B.tools.map(function (t, n) {
+                    return '<div class="ai-bd__tool"><p class="ai-bd__no">' + no(n) + " · " + aiEsc(t.step) + " · " + aiEsc(t.app) + "</p><h4>" + aiEsc(t.name) + "</h4>" +
+                        '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" + aiShots(t.shots) + aiPoints(t.points) + "</div>";
+                }).join("") + "</section>";
+            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.principlesTitle) + "</h3><p>" + aiEsc(B.principlesLead) + "</p>" + aiPoints(B.principles) + "</section>";
+            return html;
+        }
         function renderAiMore(key) {
             var D2 = window.AI_WORKS, el = document.getElementById("aiDetail"), g = aiGroupByKey(key);
             if (!el || !g) return;
@@ -2921,12 +2981,12 @@
                 (rm.links && rm.links.length ? '<section class="ai-rm__sec"><h3>SNS</h3><p class="ai-rm__links">' + rm.links.map(function (l) {
                     return '<a href="' + aiEsc(l.url) + '" target="_blank" rel="noopener noreferrer">' + aiEsc(l.label) + " ↗</a>";
                 }).join("") + "</p></section>" : "") +
-                '<section class="ai-rm__sec"><h3>' + (g.brandLab ? "SELECTED BRAND PROJECTS" : "OUTPUT") + "</h3>" + (g.brandLab ? '<p class="ai-rm__note">' + aiEsc(rm.brandNote || "") + "</p>" + bcListHtml() : "") + (g.brandLab ? "" : g.subgroups ? g.subgroups.map(function (sg, n) {
+                (g.builder ? aiBuilder(g.builder) : '<section class="ai-rm__sec"><h3>' + (g.brandLab ? "SELECTED BRAND PROJECTS" : "OUTPUT") + "</h3>" + (g.brandLab ? '<p class="ai-rm__note">' + aiEsc(rm.brandNote || "") + "</p>" + bcListHtml() : "") + (g.brandLab ? "" : g.subgroups ? g.subgroups.map(function (sg, n) {
                     return '<div class="ai-rm__subgroup"><p class="ai-rm__series">SERIES ' + (n < 9 ? "0" : "") + (n + 1) + "</p><h4>" + aiEsc(sg.title) + "</h4>" +
                         (sg.tagline ? '<p class="ai-rm__tag">' + aiEsc(sg.tagline) + "</p>" : "") +
                         (sg.plan ? "<p>" + aiEsc(sg.plan) + "</p>" : "") +
                         (sg.note ? '<p class="ai-rm__note">' + aiEsc(sg.note) + "</p>" : "") + aiOutput(sg) + "</div>";
-                }).join("") : aiOutput(g)) + "</section>" +
+                }).join("") : aiOutput(g)) + "</section>") +
                 (g.performance && D2.performance ? aiPerformance(Object.assign({}, D2.performance, g.performance === true ? {} : g.performance)) : "") +
                 "</article>";
             document.title = (rm.title || g.title) + " — AI Works — LIM";

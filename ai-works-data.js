@@ -184,6 +184,122 @@ window.AI_WORKS = {
                     ]
                 }
             ]
+        },
+        {
+            key: "ai-builder",
+            readMore: {   /* content of the Read More page card */
+                title: "AI BUILDER",
+                subtitle: "AI 콘텐츠 업무 허브",
+                category: "AI WORKFLOW TOOL",
+                year: "2026",
+                planLabel: "PROJECT OVERVIEW",
+                plan: [
+                    "조사 · 기획 · 제작 · 분석 AI 도구를 하나의 Windows 화면에 연결한 개인 프로젝트입니다.",
+                    "흩어진 콘텐츠 업무를 업무별 AI 프로그램으로 나누고, ‘AI 팀 업무 관리’ 화면에서 열도록 묶었습니다."
+                ],
+                tools: "Windows 프로그램(허브와 업무별 빌더) / Codex(AI 작업) / 힉스필드(영상 제작) / AI 코딩 도구를 활용해 구현"
+            },
+            cover: { title: "AI BUILDER", poster: "videos/posters/ai-builder-cover.jpg", w: 941, h: 1672, still: true },
+            label: "AI BUILDER",
+            title: "AI BUILDER",
+            /* a group with `builder` shows the program case study instead of a video OUTPUT (screens: cases/ai-builder/) */
+            builder: {
+                stats: [
+                    { value: "8", label: "콘텐츠 업무를 8개 역할로 구성" },
+                    { value: "5", label: "연결 완료 · 조사 · 전략 · 포스터 · 영상 · 성과 분석" },
+                    { value: "3", label: "예정 · 콘텐츠 검수 · 카피라이팅 · 채널·일정 관리" }
+                ],
+                hub: {
+                    title: "AI TEAM HUB",
+                    lead: "연결된 업무를 누르면 같은 창 안에서 해당 프로그램이 열립니다.",
+                    shots: [
+                        { src: "cases/ai-builder/hub-home.jpg", w: 1274, h: 785, caption: "허브 v0.8.0 홈 화면" }
+                    ],
+                    points: [
+                        ["업무 상태 표시", "예정, 개발 중, 연결 대기, 연결됨을 구분"],
+                        ["작업 흐름 유지", "홈으로 가도 화면을 숨기기만 해 입력 내용을 유지하도록 설계"],
+                        ["독립적인 업데이트", "빌더의 새 버전은 허브를 다시 켜면 반영"]
+                    ]
+                },
+                flowTitle: "5 AI TOOLS",
+                flowLead: "조사에서 얻은 근거가 기획과 제작으로, 성과 분석의 결과가 다음 기획으로 이어지는 업무 순서로 구성했습니다.",
+                tools: [
+                    {
+                        step: "조사", name: "시장·트렌드 조사", app: "ResearchStudio",
+                        lead: "조사 주제만 넣으면 검색어 생성, 웹 검색, 원본 확인, 분석을 이어서 진행합니다.",
+                        shots: [
+                            { src: "cases/ai-builder/research.jpg", w: 1600, h: 1046, caption: "실제 AI를 실행해 만든 조사 보고서 화면" }
+                        ],
+                        points: [
+                            ["유연한 입력", "주제만 필수. AI가 정한 조건은 ‘AI 설정’으로 표시"],
+                            ["코드로 하는 검증", "검색 기록에 있는 주소인지, 열리는지, 게시일과 수치 근거 점검"],
+                            ["확인 수준 구분", "독립 출처 수에 따라 트렌드의 확인 정도를 구분"],
+                            ["결과 활용", "레퍼런스 · 출처 확인, Markdown · JSON 저장"]
+                        ]
+                    },
+                    {
+                        step: "전략", name: "콘텐츠 전략 기획", app: "StrategyStudio",
+                        lead: "클라이언트 브리프를 붙여넣으면 분석부터 제작 가이드까지 작성합니다.",
+                        shots: [
+                            { src: "cases/ai-builder/strategy.jpg", w: 1600, h: 973, caption: "가상 브랜드 ‘온결’ 예시 데이터로 구성한 화면" }
+                        ],
+                        points: [
+                            ["9개 항목 작성", "브리프 분석, 타깃, 전략, 크리에이티브, 매체, 제작 가이드 등"],
+                            ["두 가지 문서", "클라이언트 제안용과 내부 보고용을 구분"],
+                            ["추정 관리", "자료에 없는 수치·예산·일정은 [가정]으로 표시하도록 설계"],
+                            ["수정과 저장", "항목별 AI 재작성, PDF · Word 저장"]
+                        ]
+                    },
+                    {
+                        step: "제작", name: "포스터 디자인", app: "PosterStudio",
+                        lead: "제품 이미지와 배경 무드를 넣으면 새로 촬영한 듯한 광고 포스터를 생성합니다.",
+                        points: [
+                            ["장면 조절", "각도, 배경 유사도 1~10, 제품 크기, 시안 수를 선택"],
+                            ["인물 활용", "내 모델 사진(동의 확인), AI 가상 모델, 손 연출"],
+                            ["무드 수집", "프로그램 안에서 Pinterest 이미지 한 장을 선택"],
+                            ["광고 문구 디자인", "헤드라인과 카피 배치, 디자인 스타일과 레퍼런스"],
+                            ["내보내기", "27×40인치 광고 포스터 규격으로 이미지 저장"],
+                            ["원본 비교", "생성한 결과를 원본 제품 이미지와 비교해 확인한 뒤 저장"]
+                        ]
+                    },
+                    {
+                        step: "제작", name: "영상 기획 및 제작", app: "VideoStudio",
+                        lead: "Codex로 기획하고, 힉스필드 영상 제작으로 이어지도록 구성했습니다.",
+                        shots: [
+                            { src: "cases/ai-builder/video.jpg", w: 1456, h: 939, caption: "스토리보드를 확인하고 영상을 만들기 전 단계의 화면" }
+                        ],
+                        points: [
+                            ["스토리보드 자동 생성", "제품 사진만으로 기획과 컷 이미지를 생성"],
+                            ["쉬운 컷 수정", "‘더 가까이’ 같은 버튼이나 한국어 요청"],
+                            ["두 가지 제작 방식", "한 번에 뽑기 또는 컷별로 뽑기"],
+                            ["비용 사전 확인", "제작 전에 예상 크레딧을 보여주고 확인"]
+                        ]
+                    },
+                    {
+                        step: "분석", name: "콘텐츠 성과 분석", app: "PerformanceStudio",
+                        lead: "콘텐츠 원본과 성과 자료를 함께 넣어 지표 계산과 해석을 진행합니다. 여러 콘텐츠를 비교하고, AI 분석과 검증 가설을 구분해 다음 기획과 A/B 테스트를 제안합니다.",
+                        shots: [
+                            { src: "cases/ai-builder/performance-check.jpg", w: 1600, h: 971, caption: "데이터 확인 단계 · 가상 예시 데이터와 테스트 응답으로 구성한 화면" },
+                            { src: "cases/ai-builder/performance-report.jpg", w: 1600, h: 971, caption: "비교 보고서 · 가상 예시 데이터와 테스트 응답", half: true },
+                            { src: "cases/ai-builder/performance-chart.jpg", w: 1600, h: 971, caption: "비교 차트 · 가상 예시 데이터와 테스트 응답", half: true }
+                        ],
+                        points: [
+                            ["다양한 자료 입력", "캡처, 이미지, 영상, CSV · XLSX, PDF"],
+                            ["확인 단계", "값이나 연결이 불확실하면 멈추고 사용자가 수정"],
+                            ["역할 분리", "수치 계산과 ‘확인된 사실’은 코드, 해석은 AI"],
+                            ["저장 형식", "Markdown · CSV · JSON · 차트 PNG · PDF · HTML"]
+                        ]
+                    }
+                ],
+                principlesTitle: "DESIGN PRINCIPLES",
+                principlesLead: "AI 결과를 그대로 믿지 않도록, 사람이 확인할 지점을 작업 흐름 안에 넣었습니다.",
+                principles: [
+                    ["출처를 점검", "시장 조사 · AI가 제시한 주소·게시일·수치를 코드로 점검하고, 근거가 부족한 문장은 표시"],
+                    ["추정을 구분", "전략 기획 · 자료에 없는 수치·예산·일정에는 [가정]을 붙이고 확인 목록으로 모음"],
+                    ["계산과 해석을 분리", "성과 분석 · 수치는 코드가 계산하고, AI는 해석과 검증 가설을 담당"],
+                    ["실행 전에 확인", "영상 제작 · 크레딧을 쓰기 전에 예상 비용을 보여주고 사용자 확인"]
+                ]
+            }
         }
     ],
 
