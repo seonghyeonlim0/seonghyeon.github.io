@@ -284,7 +284,7 @@
         }
 
         .motion-graphic-section, .contact-section,
-        .project-manager-section, .brand-concepts-section, .brand-concept-detail-section, .ai-creator-section, .ai-detail-section, .case-section {
+        .project-manager-section, .brand-concepts-section, .brand-concept-detail-section, .ai-creator-section, .ai-detail-section, .ai-builder-section, .case-section {
             display: none;
         }
 
@@ -1637,7 +1637,8 @@
             .bc-pairs dd { margin-bottom: 10px; }
         }
         .ai-creator-section,
-        .ai-detail-section {
+        .ai-detail-section,
+        .ai-builder-section {
             width: 100%;
             max-width: 1100px;
         }
@@ -1874,34 +1875,20 @@
             color: var(--muted);
         }
         .ai-stat b { font-weight: 700; color: var(--ink); }
-        /* AI BUILDER detail page */
-        .ai-perf__stats.ai-bd__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: -10px 0 -8px; }
-        .ai-rm__sec .ai-bd__stats > div { border-top: 0; }
-        .ai-bd__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; max-width: 960px; margin: 16px 0 0; }
+        /* AI BUILDER page */
+        .ai-bd__keys { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+        .ai-bd__keys li { padding: 5px 12px; font-size: var(--fs-label); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; }
+        .ai-bd__tool { margin-top: clamp(32px, 4.6vw, 52px); padding-top: clamp(22px, 3vw, 30px); border-top: 1px solid var(--line); }
+        .ai-bd__tool .ai-bd__no { margin: 0 0 6px; font-size: var(--fs-role); letter-spacing: 0.12em; color: var(--muted); }
+        .ai-bd__tool h3 { margin: 0 0 8px; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
+        .ai-bd__tool .ai-bd__lead { margin: 0; font-size: var(--fs-body); line-height: 1.7; color: var(--ink); word-break: keep-all; }
+        .ai-bd__shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; margin: 18px 0 0; }
         .ai-bd__shots figure { grid-column: 1 / -1; margin: 0; }
         .ai-bd__shots figure.is-half { grid-column: span 1; }
         .ai-bd__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
         .ai-bd__shots figcaption { margin-top: 8px; font-size: var(--fs-role); line-height: 1.5; color: var(--muted); word-break: keep-all; }
-        .ai-bd__points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(18px, 3vw, 36px); max-width: 960px; margin: 16px 0 0; }
-        .ai-bd__points > div { padding: 11px 0 12px; border-top: 1px solid var(--line); }
-        .ai-bd__points dt { font-size: var(--fs-label); font-weight: 700; color: var(--ink); }
-        .ai-bd__points dd { margin: 4px 0 0; font-size: var(--fs-label); line-height: 1.65; color: var(--muted); word-break: keep-all; }
-        .ai-bd__flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; max-width: 960px; margin: 16px 0 0; padding: 0; list-style: none; }
-        .ai-bd__flow li { display: flex; flex-direction: column; gap: 5px; padding: 12px 12px 14px; border: 1px solid var(--line); border-radius: 12px; word-break: keep-all; }
-        .ai-bd__flow small { font-size: var(--fs-role); letter-spacing: 0.06em; color: var(--muted); }
-        .ai-bd__flow strong { font-size: var(--fs-label); line-height: 1.45; color: var(--ink); }
-        .ai-bd__flow span { font-size: var(--fs-role); color: var(--muted); overflow-wrap: anywhere; }
-        .ai-bd__tool { max-width: 960px; margin-top: clamp(32px, 5vw, 52px); }
-        .ai-rm__sec .ai-bd__tool .ai-bd__no { margin: 0 0 6px; font-size: var(--fs-role); letter-spacing: 0.12em; color: var(--muted); }
-        .ai-bd__tool h4 { margin: 0 0 8px; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
-        .ai-rm__sec .ai-bd__tool .ai-bd__lead { max-width: 72ch; }
-        @media (max-width: 900px) {
-            .ai-bd__flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        }
         @media (max-width: 640px) {
-            .ai-perf__stats.ai-bd__stats { grid-template-columns: minmax(0, 1fr); margin: -8px 0; }
             .ai-bd__shots figure.is-half { grid-column: 1 / -1; }
-            .ai-bd__points { grid-template-columns: minmax(0, 1fr); }
         }
         /* CONTENT PERFORMANCE */
         .ai-perf__lead { color: var(--muted) !important; margin-bottom: 4px !important; }
@@ -2303,7 +2290,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js?v=ai-builder" defer></script>
+    <script src="ai-works-data.js?v=ai-builder-4" defer></script>
     <script src="brand-concepts-data.js" defer></script>
     <script>
         var SECTIONS = [
@@ -2313,6 +2300,7 @@
             "brand-concept-detail-section",
             "ai-creator-section",
             "ai-detail-section",
+            "ai-builder-section",
             "contact-section",
             "case-techlove-section",
             "case-wristbrace-section",
@@ -2346,6 +2334,7 @@
             "project-manager-section": "project-manager",
             "motion-graphic-section": "motion-graphic",
             "ai-creator-section": "ai-creator",
+            "ai-builder-section": "ai-builder",
             "contact-section": "contact",
             "case-techlove-section": "case/techlove",
             "case-wristbrace-section": "case/wristbrace",
@@ -2380,12 +2369,15 @@
         SLUG_TO_SECTION["case/powerade-soccer"] = "case-powerade-series-section";
         SLUG_TO_SECTION["case/powerade-product"] = "case-powerade-series-section";
         SLUG_TO_SECTION["case/powerade-baseball"] = "case-powerade-series-section";
+        /* AI BUILDER was first published inside AI WORKS: keep that address working */
+        SLUG_TO_SECTION["ai-creator/more/ai-builder"] = "ai-builder-section";
         /* browser-tab title per section, so it's not just "LIM, Content Creator" everywhere */
         var SECTION_TITLES = {
             "intro-section": "LIM, Content Creator",
             "project-manager-section": "Brand Projects — LIM",
             "motion-graphic-section": "Motion & 3D Works — LIM",
             "ai-creator-section": "Personal AI Works — LIM",
+            "ai-builder-section": "AI Builder — LIM",
             "contact-section": "Contact — LIM",
             "case-techlove-section": "TECHLOVE 목견인기 — LIM",
             "case-wristbrace-section": "TECHLOVE 손목보호대 — LIM",
@@ -2412,7 +2404,7 @@
             "case-ambasa-section": "Ambasa 소셜 콘텐츠 — LIM",
             "case-georgia-coffee-section": "Georgia Coffee — LIM"
         };
-        /* which sidebar nav item (by order: HOME, BRAND PROJECTS, MOTION & 3D, AI WORKS, CONTACT) should light up for a given section */
+        /* which sidebar nav item (by order: HOME, BRAND PROJECTS, MOTION & 3D, AI WORKS, AI BUILDER, CONTACT) should light up for a given section */
         var NAV_INDEX = {
             "intro-section": 0,
             "brand-concept-detail-section": 3,
@@ -2444,7 +2436,8 @@
             "case-plantlance-section": 2,
             "ai-creator-section": 3,
             "ai-detail-section": 3,
-            "contact-section": 4
+            "ai-builder-section": 4,
+            "contact-section": 5
         };
 
         function sectionFromHash() {
@@ -2589,6 +2582,7 @@
         function showMotionGraphic() { navigate("motion-graphic-section"); }
         function showBrandConcepts() { bcBack(true); }
         function showAiCreator() { navigate("ai-creator-section"); }
+        function showAiBuilder() { navigate("ai-builder-section"); }
         function showContact() { navigate("contact-section"); }
         function showCaseTechlove() { navigate("case-techlove-section"); }
         function showCaseWristbrace() { navigate("case-wristbrace-section"); }
@@ -2840,7 +2834,7 @@
         /* all items of a group, as HTML strings (first = representative work) */
         function aiGroupItems(g, bare) {
             var D = window.AI_WORKS, items = [];
-            if (g.brandLab || g.builder) return items;
+            if (g.brandLab) return items;
             if (g.subgroups) {
                 g.subgroups.forEach(function (sg) { items = items.concat(aiGroupItems(sg, bare)); });
             } else if (g.projects) {
@@ -2874,7 +2868,7 @@
             var D = window.AI_WORKS, root = document.getElementById("aiWorks");
             if (!D || !root) return;
             var html = '<div class="ai-creator-text"><h2>' + aiEsc(D.title) + "</h2><p>" + aiEsc(D.intro) + "</p></div>";
-            html += '<div class="ai-groups" style="--ai-cols:' + Math.min(D.groups.length, 6) + '">';
+            html += '<div class="ai-groups" style="--ai-cols:' + Math.min(D.groups.length, 5) + '">';
             D.groups.forEach(function (g) {
                 var items = aiGroupItems(g, true);
                 html += '<section class="ai-block ai-group" aria-label="' + aiEsc(g.title) + '">' +
@@ -2931,36 +2925,27 @@
                 if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener("resize", fit);
             });
         }
-        /* AI BUILDER: program case study (screens + short feature list per tool) */
-        function aiShots(shots) {
-            if (!shots || !shots.length) return "";
-            return '<div class="ai-bd__shots">' + shots.map(function (s) {
+        /* AI BUILDER page: for each item one "can do" line, short keywords, then the screen */
+        function aiShots(shots, name) {
+            return '<div class="ai-bd__shots">' + (shots || []).map(function (s) {
+                var alt = s.alt || name + " 화면";
                 return '<figure' + (s.half ? ' class="is-half"' : "") + '><a href="' + aiEsc(s.src) + '" target="_blank" rel="noopener" title="새 창에서 크게 보기">' +
-                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(s.caption) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></a>' +
-                    "<figcaption>" + aiEsc(s.caption) + "</figcaption></figure>";
+                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></a>' +
+                    (s.caption ? "<figcaption>" + aiEsc(s.caption) + "</figcaption>" : "") + "</figure>";
             }).join("") + "</div>";
         }
-        function aiPoints(points) {
-            return '<dl class="ai-bd__points">' + (points || []).map(function (p) {
-                return "<div><dt>" + aiEsc(p[0]) + "</dt><dd>" + aiEsc(p[1]) + "</dd></div>";
-            }).join("") + "</dl>";
+        function aiKeywords(list) {
+            return '<ul class="ai-bd__keys">' + (list || []).map(function (k) { return "<li>" + aiEsc(k) + "</li>"; }).join("") + "</ul>";
         }
-        function aiBuilder(B) {
-            function no(n) { return (n < 9 ? "0" : "") + (n + 1); }
-            var html = '<section class="ai-rm__sec ai-perf"><dl class="ai-perf__stats ai-bd__stats">' + B.stats.map(function (s) {
-                return "<div><dt>" + aiEsc(s.value) + "</dt><dd>" + aiEsc(s.label) + "</dd></div>";
-            }).join("") + "</dl></section>";
-            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.hub.title) + "</h3><p>" + aiEsc(B.hub.lead) + "</p>" + aiShots(B.hub.shots) + aiPoints(B.hub.points) + "</section>";
-            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.flowTitle) + "</h3><p>" + aiEsc(B.flowLead) + "</p>" +
-                '<ol class="ai-bd__flow">' + B.tools.map(function (t, n) {
-                    return "<li><small>" + no(n) + " · " + aiEsc(t.step) + "</small><strong>" + aiEsc(t.name) + "</strong><span>" + aiEsc(t.app) + "</span></li>";
-                }).join("") + "</ol>" +
-                B.tools.map(function (t, n) {
-                    return '<div class="ai-bd__tool"><p class="ai-bd__no">' + no(n) + " · " + aiEsc(t.step) + " · " + aiEsc(t.app) + "</p><h4>" + aiEsc(t.name) + "</h4>" +
-                        '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" + aiShots(t.shots) + aiPoints(t.points) + "</div>";
-                }).join("") + "</section>";
-            html += '<section class="ai-rm__sec"><h3>' + aiEsc(B.principlesTitle) + "</h3><p>" + aiEsc(B.principlesLead) + "</p>" + aiPoints(B.principles) + "</section>";
-            return html;
+        function renderAiBuilderPage() {
+            var B = window.AI_WORKS && window.AI_WORKS.builderPage, root = document.getElementById("aiBuilderPage");
+            if (!B || !root) return;
+            root.innerHTML = '<div class="ai-creator-text"><h2>' + aiEsc(B.title) + "</h2><p>" + aiEsc(B.intro) + "</p></div>" +
+                aiKeywords(B.keywords) +
+                B.tools.map(function (t) {
+                    return '<section class="ai-bd__tool"><p class="ai-bd__no">' + aiEsc(t.app) + "</p><h3>" + aiEsc(t.name) + "</h3>" +
+                        '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" + aiKeywords(t.keywords) + aiShots(t.shots, t.name) + "</section>";
+                }).join("");
         }
         function renderAiMore(key) {
             var D2 = window.AI_WORKS, el = document.getElementById("aiDetail"), g = aiGroupByKey(key);
@@ -2981,12 +2966,12 @@
                 (rm.links && rm.links.length ? '<section class="ai-rm__sec"><h3>SNS</h3><p class="ai-rm__links">' + rm.links.map(function (l) {
                     return '<a href="' + aiEsc(l.url) + '" target="_blank" rel="noopener noreferrer">' + aiEsc(l.label) + " ↗</a>";
                 }).join("") + "</p></section>" : "") +
-                (g.builder ? aiBuilder(g.builder) : '<section class="ai-rm__sec"><h3>' + (g.brandLab ? "SELECTED BRAND PROJECTS" : "OUTPUT") + "</h3>" + (g.brandLab ? '<p class="ai-rm__note">' + aiEsc(rm.brandNote || "") + "</p>" + bcListHtml() : "") + (g.brandLab ? "" : g.subgroups ? g.subgroups.map(function (sg, n) {
+                '<section class="ai-rm__sec"><h3>' + (g.brandLab ? "SELECTED BRAND PROJECTS" : "OUTPUT") + "</h3>" + (g.brandLab ? '<p class="ai-rm__note">' + aiEsc(rm.brandNote || "") + "</p>" + bcListHtml() : "") + (g.brandLab ? "" : g.subgroups ? g.subgroups.map(function (sg, n) {
                     return '<div class="ai-rm__subgroup"><p class="ai-rm__series">SERIES ' + (n < 9 ? "0" : "") + (n + 1) + "</p><h4>" + aiEsc(sg.title) + "</h4>" +
                         (sg.tagline ? '<p class="ai-rm__tag">' + aiEsc(sg.tagline) + "</p>" : "") +
                         (sg.plan ? "<p>" + aiEsc(sg.plan) + "</p>" : "") +
                         (sg.note ? '<p class="ai-rm__note">' + aiEsc(sg.note) + "</p>" : "") + aiOutput(sg) + "</div>";
-                }).join("") : aiOutput(g)) + "</section>") +
+                }).join("") : aiOutput(g)) + "</section>" +
                 (g.performance && D2.performance ? aiPerformance(Object.assign({}, D2.performance, g.performance === true ? {} : g.performance)) : "") +
                 "</article>";
             document.title = (rm.title || g.title) + " — AI Works — LIM";
@@ -3062,6 +3047,7 @@
 
         function initAiWorks() {
             renderAiWorks();
+            renderAiBuilderPage();
             ["aiWorks", "aiDetail"].forEach(function (rid) {
                 var root = document.getElementById(rid);
                 if (!root) return;
@@ -3250,6 +3236,7 @@
                     <li><a href="#/project-manager" onclick="showProjectManager(); return false;">BRAND PROJECTS</a></li>
                     <li><a href="#/motion-graphic" onclick="showMotionGraphic(); return false;">MOTION &amp; 3D</a></li>
                     <li><a href="#/ai-creator" onclick="showAiCreator(); return false;">AI WORKS</a></li>
+                    <li><a href="#/ai-builder" onclick="showAiBuilder(); return false;">AI BUILDER</a></li>
                     <li><a href="#/contact" onclick="showContact(); return false;">CONTACT</a></li>
                 </ul>
             </nav>
@@ -5603,6 +5590,7 @@
             <!-- AI WORKS: rendered from ai-works-data.js (window.AI_WORKS) -->
             <div class="ai-creator-section" id="aiWorks"></div>
             <div class="ai-detail-section" id="aiDetail"></div>
+            <div class="ai-builder-section" id="aiBuilderPage"></div>
             <div class="contact-section">
                 <div class="contact-text">
                     <h2>Contact</h2>
