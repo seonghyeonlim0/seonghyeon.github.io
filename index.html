@@ -899,6 +899,10 @@
             margin: 0 auto;
             padding: clamp(22px, 3vw, 34px) 0 0;
         }
+        /* NETFLIX campaign films: slightly narrower than the 960px page column */
+        @media (min-width: 641px) {
+            .case-netflix-outdoor-section.case-nf .nf-camp { max-width: min(780px, 88%); }
+        }
         .case-nf .nf-camp + .nf-camp {
             margin-top: clamp(24px, 3.4vw, 38px);
             border-top: 1px solid var(--line);
@@ -3716,51 +3720,32 @@
 
                 <!-- 05 SELECTED CAMPAIGNS -->
                 <h3 class="case-heading brief-h"><span class="nf-no">05</span>SELECTED CAMPAIGNS</h3>
-                <p class="case-note" style="margin-top: -6px;">대표 캠페인 및 기획 사례</p>
-
+                <p class="case-note" style="margin-top: -6px;">최근 진행한 대표 캠페인</p>
                 <article class="nf-camp">
-                    <header class="nf-camp__head"><span class="nf-no">A</span><h4>부산국제영화제</h4><span class="nf-camp__en">Busan International Film Festival</span></header>
+                    <header class="nf-camp__head"><span class="nf-no">A</span><h4>Next on Netflix 2026</h4><span class="nf-camp__en">What Next? · 2026 새로운 이야기의 발견</span></header>
                     <div class="nf-media">
-                        <video src="cases/netflix-outdoor/busan-iff/busan-1.mp4" controls playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/busan-iff/busan-2.mp4" controls playsinline preload="metadata"></video>
+                        <video class="is-lead" src="cases/netflix-outdoor/2026/next-on-netflix-2026.mp4" poster="cases/netflix-outdoor/2026/next-on-netflix-2026.jpg" controls playsinline preload="metadata"></video>
                     </div>
                 </article>
 
                 <article class="nf-camp">
-                    <header class="nf-camp__head"><span class="nf-no">B</span><h4>넷플릭스 월별 라인업 캠페인</h4><span class="nf-camp__en">Monthly Lineup Campaign</span></header>
+                    <header class="nf-camp__head"><span class="nf-no">B</span><h4>BTS 컴백 라이브</h4><span class="nf-camp__en">N x BTS Comeback Live</span></header>
                     <div class="nf-media">
-                        <video class="is-lead" src="cases/netflix-outdoor/brand-campaign/brand-1.mp4" controls playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/brand-campaign/brand-2.mp4" controls playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/brand-campaign/brand-3.mp4" controls playsinline preload="metadata"></video>
+                        <video class="is-lead" src="cases/netflix-outdoor/2026/bts-comeback-live.mp4" poster="cases/netflix-outdoor/2026/bts-comeback-live.jpg" controls playsinline preload="metadata"></video>
                     </div>
                 </article>
 
                 <article class="nf-camp">
-                    <header class="nf-camp__head"><span class="nf-no">C</span><h4>BTS 컴백 라이브</h4><span class="nf-camp__en">N x BTS Comeback Live</span></header>
+                    <header class="nf-camp__head"><span class="nf-no">C</span><h4>2026 작품 캠페인</h4><span class="nf-camp__en">Title Campaigns</span></header>
                     <div class="nf-media">
-                        <img class="is-lead" src="cases/netflix-outdoor/bts-comeback/bts-photo.jpg" alt="넷플릭스 N x BTS 「Comeback Live」 — 옥외 계단 광고" loading="lazy" decoding="async">
-                        <video class="is-third" src="cases/netflix-outdoor/bts-comeback/bts-1.mp4" controls playsinline preload="metadata"></video>
-                        <video class="is-third" src="cases/netflix-outdoor/bts-comeback/bts-3.mp4" controls playsinline preload="metadata"></video>
-                        <video class="is-third" src="cases/netflix-outdoor/bts-comeback/bts-4.mp4" controls playsinline preload="metadata"></video>
+                        <video class="is-lead" src="cases/netflix-outdoor/2026/title-campaigns-2026.mp4" poster="cases/netflix-outdoor/2026/title-campaigns-2026.jpg" controls playsinline preload="metadata"></video>
                     </div>
                 </article>
 
                 <article class="nf-camp">
-                    <header class="nf-camp__head"><span class="nf-no">D</span><h4>Next on Netflix</h4><span class="nf-camp__en">Next on Netflix</span></header>
+                    <header class="nf-camp__head"><span class="nf-no">D</span><h4>넷플릭스 10주년 캠페인</h4><span class="nf-camp__en">Netflix 10th Anniversary</span></header>
                     <div class="nf-media">
-                        <video class="is-lead" src="cases/netflix-outdoor/next-on-netflix/non-1.mp4" controls playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/next-on-netflix/non-4.mp4" controls playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/next-on-netflix/non-5.mp4" controls playsinline preload="metadata"></video>
-                    </div>
-                </article>
-
-                <article class="nf-camp">
-                    <header class="nf-camp__head"><span class="nf-no">E</span><h4>기타 대표 캠페인</h4><span class="nf-camp__en">Title Campaigns</span></header>
-                    <div class="nf-media">
-                        <video src="cases/netflix-outdoor/title-campaigns/gisaengsu.mp4" controls muted loop playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/title-campaigns/melo-movie.mp4" controls muted loop playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/title-campaigns/oggaem.mp4" controls muted loop playsinline preload="metadata"></video>
-                        <video src="cases/netflix-outdoor/title-campaigns/iruh-jilgini.mp4" controls muted loop playsinline preload="metadata"></video>
+                        <video class="is-lead" src="cases/netflix-outdoor/2026/netflix-10th.mp4" poster="cases/netflix-outdoor/2026/netflix-10th.jpg" controls playsinline preload="metadata"></video>
                     </div>
                 </article>
 
