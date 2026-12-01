@@ -213,11 +213,17 @@ window.AI_WORKS = {
                 ]
             },
             {
-                name: "영상 기획 및 제작", app: "VideoStudio",
-                lead: "제품 사진에서 스토리보드를 기획하고 영상 제작까지 이어갈 수 있습니다.",
-                keywords: ["영상 기획", "스토리보드", "AI 영상 제작"],
+                name: "영상 제작", app: "VideoStudio",
+                lead: "위에서 제작한 디자인을 바탕으로 바로 영상까지 제작할 수 있습니다.",
+                keywords: ["디자인 기반 영상화", "AI 영상 제작"],
                 shots: [
-                    { src: "cases/ai-builder/video.jpg", w: 1456, h: 939 }
+                    { src: "cases/ai-builder/video-studio.jpg", w: 1919, h: 1030 }
+                ],
+                outputs: [
+                    { video: true, src: "cases/ai-builder/videos/video-01.mp4", poster: "cases/ai-builder/videos/video-01.jpg", w: 720, h: 1280, title: "구름과 비눗방울 배경의 크림 용기 영상" },
+                    { video: true, src: "cases/ai-builder/videos/video-02.mp4", poster: "cases/ai-builder/videos/video-02.jpg", w: 720, h: 1280, title: "블루 톤 공간의 크림 모델 영상" },
+                    { video: true, src: "cases/ai-builder/videos/video-03.mp4", poster: "cases/ai-builder/videos/video-03.jpg", w: 720, h: 1280, title: "파스텔 톤 크림 모델 영상" },
+                    { video: true, src: "cases/ai-builder/videos/video-04.mp4", poster: "cases/ai-builder/videos/video-04.jpg", w: 720, h: 1280, title: "눈밭 위 펌프 용기 영상" }
                 ]
             }
         ]

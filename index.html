@@ -1888,7 +1888,10 @@
         .ai-bd__shots figcaption { margin-top: 8px; font-size: var(--fs-role); line-height: 1.5; color: var(--muted); word-break: keep-all; }
         .ai-bd__tool .ai-bd__label { margin: 28px 0 12px; font-size: var(--fs-role); font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }
         .ai-bd__outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        .ai-bd__outputs a { display: block; }
+        .ai-bd__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
+        .ai-bd__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+        .ai-bd__outputs .ai-media { aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; }
+        .ai-bd__outputs .ai-media > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border: 0; border-radius: 0; }
         .ai-bd__outputs img { display: block; width: 100%; height: auto; aspect-ratio: 27 / 40; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
         @media (max-width: 640px) {
             .ai-bd__outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
@@ -2293,7 +2296,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js?v=ai-builder-5" defer></script>
+    <script src="ai-works-data.js?v=ai-builder-6" defer></script>
     <script src="brand-concepts-data.js" defer></script>
     <script>
         var SECTIONS = [
@@ -2932,8 +2935,8 @@
         function aiShots(shots, name) {
             return '<div class="ai-bd__shots">' + (shots || []).map(function (s) {
                 var alt = s.alt || name + " 화면";
-                return '<figure><a href="' + aiEsc(s.src) + '" target="_blank" rel="noopener" title="새 창에서 크게 보기">' +
-                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></a>' +
+                return '<figure><button type="button" class="ai-bd__zoom" aria-label="' + aiEsc(alt) + ' 크게 보기">' +
+                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></button>' +
                     (s.caption ? "<figcaption>" + aiEsc(s.caption) + "</figcaption>" : "") + "</figure>";
             }).join("") + "</div>";
         }
@@ -2941,8 +2944,10 @@
             if (!list || !list.length) return "";
             return '<h4 class="ai-bd__label">OUTPUT</h4><div class="ai-bd__outputs">' + list.map(function (s, i) {
                 var alt = s.alt || name + " 결과물 " + (i + 1);
-                return '<a href="' + aiEsc(s.src) + '" target="_blank" rel="noopener" title="새 창에서 크게 보기">' +
-                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></a>';
+                /* video result: click-to-play, in place */
+                if (s.video) return aiMedia({ src: s.src, poster: s.poster, w: s.w, h: s.h, title: s.title || alt }, true);
+                return '<button type="button" class="ai-bd__zoom" aria-label="' + aiEsc(alt) + ' 크게 보기">' +
+                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></button>';
             }).join("") + "</div>";
         }
         function aiKeywords(list) {
@@ -3059,6 +3064,20 @@
         function initAiWorks() {
             renderAiWorks();
             renderAiBuilderPage();
+            /* AI BUILDER: images open large on this page (shared lightbox), videos play in place */
+            var builder = document.getElementById("aiBuilderPage");
+            if (builder) builder.addEventListener("click", function (e) {
+                var play = e.target.closest(".ai-play");
+                if (play && play.tagName === "BUTTON") { aiMountVideo(play.closest(".ai-media")); return; }
+                var zoom = e.target.closest(".ai-bd__zoom");
+                if (!zoom) return;
+                var img = zoom.querySelector("img"), lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg");
+                if (!img || !lb || !lbImg) return;
+                lbImg.src = img.currentSrc || img.src;
+                lbImg.alt = img.alt || "";
+                lb.classList.remove("is-zoomed");
+                lb.hidden = false;
+            });
             ["aiWorks", "aiDetail"].forEach(function (rid) {
                 var root = document.getElementById(rid);
                 if (!root) return;
