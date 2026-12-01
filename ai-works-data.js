@@ -195,35 +195,21 @@ window.AI_WORKS = {
         keywords: ["업무 흐름 설계", "AI 도구 제작", "Claude · Codex · 힉스필드 활용"],
         tools: [
             {
-                name: "AI 업무 허브", app: "AI Team Hub",
-                lead: "조사·기획·제작·분석 도구를 하나의 화면에서 연결해 운영할 수 있습니다.",
-                keywords: ["업무 구조화", "도구 연동", "작업 흐름 관리"],
-                shots: [
-                    { src: "cases/ai-builder/hub-home.jpg", w: 1274, h: 785 }
-                ]
-            },
-            {
-                name: "시장·트렌드 조사", app: "ResearchStudio",
-                lead: "자료 검색부터 출처 확인, 보고서 정리까지 진행할 수 있습니다.",
-                keywords: ["트렌드 분석", "출처 검증", "레퍼런스 정리"],
-                shots: [
-                    { src: "cases/ai-builder/research.jpg", w: 1600, h: 1046 }
-                ]
-            },
-            {
-                name: "콘텐츠 전략 기획", app: "StrategyStudio",
-                lead: "브리프를 분석해 전략과 제작 가이드까지 정리할 수 있습니다.",
-                keywords: ["브리프 분석", "콘텐츠 전략", "제안서 작성"],
-                shots: [
-                    { src: "cases/ai-builder/strategy.jpg", w: 1600, h: 973, caption: "가상 브랜드 예시 데이터로 구성한 화면" }
-                ]
-            },
-            {
-                name: "포스터 디자인", app: "PosterStudio",
+                name: "디자인 제작", app: "PosterStudio",
                 lead: "제품 이미지를 바탕으로 원하는 무드의 광고 포스터를 제작할 수 있습니다.",
                 keywords: ["비주얼 디렉팅", "AI 이미지 제작", "광고 문구 디자인"],
                 shots: [
                     { src: "cases/ai-builder/poster.jpg", w: 2000, h: 1193 }
+                ],
+                outputs: [
+                    { src: "cases/ai-builder/outputs/design-01.webp", w: 1350, h: 2000, alt: "무지개와 구름 배경의 튜브 제품 포스터" },
+                    { src: "cases/ai-builder/outputs/design-02.webp", w: 1350, h: 2000, alt: "얼음과 물방울을 활용한 튜브 제품 포스터" },
+                    { src: "cases/ai-builder/outputs/design-03.webp", w: 1351, h: 2000, alt: "창가에서 튜브 제품을 손에 든 연출 컷" },
+                    { src: "cases/ai-builder/outputs/design-04.webp", w: 1350, h: 2000, alt: "베이지 톤 크림 모델 컷" },
+                    { src: "cases/ai-builder/outputs/design-05.webp", w: 1350, h: 2000, alt: "눈밭 위 펌프 용기 연출 컷" },
+                    { src: "cases/ai-builder/outputs/design-06.webp", w: 1350, h: 2000, alt: "물방울과 블루 배경의 튜브 제품 포스터" },
+                    { src: "cases/ai-builder/outputs/design-07.webp", w: 1350, h: 2000, alt: "파스텔 톤 크림 모델 컷" },
+                    { src: "cases/ai-builder/outputs/design-08.webp", w: 1350, h: 2000, alt: "블루 톤 크림 모델 컷" }
                 ]
             },
             {
@@ -232,16 +218,6 @@ window.AI_WORKS = {
                 keywords: ["영상 기획", "스토리보드", "AI 영상 제작"],
                 shots: [
                     { src: "cases/ai-builder/video.jpg", w: 1456, h: 939 }
-                ]
-            },
-            {
-                name: "콘텐츠 성과 분석", app: "PerformanceStudio",
-                lead: "성과 데이터를 비교·분석하고 다음 콘텐츠 방향을 제안할 수 있습니다.",
-                keywords: ["지표 분석", "콘텐츠 비교", "A/B 테스트 제안"],
-                shots: [
-                    { src: "cases/ai-builder/performance-check.jpg", w: 1600, h: 971, caption: "성과 분석 화면은 가상 예시 데이터와 테스트 응답으로 구성했습니다." },
-                    { src: "cases/ai-builder/performance-report.jpg", w: 1600, h: 971, alt: "비교 보고서 화면", half: true },
-                    { src: "cases/ai-builder/performance-chart.jpg", w: 1600, h: 971, alt: "비교 차트 화면", half: true }
                 ]
             }
         ]
