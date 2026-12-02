@@ -1888,6 +1888,19 @@
         .ai-bd__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
         .ai-bd__shots figcaption { margin-top: 8px; font-size: var(--fs-role); line-height: 1.5; color: var(--muted); word-break: keep-all; }
         .ai-bd__tool .ai-bd__label { margin: 28px 0 12px; font-size: var(--fs-role); font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }
+        .ai-bd__sub { margin: 4px 0 0; font-size: var(--fs-sub); color: var(--muted); }
+        .ai-bd__badge { display: inline-block; margin-left: 10px; padding: 1px 9px; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; vertical-align: 1px; }
+        .ai-bd__badge.is-dev { color: var(--ink); border-style: dashed; }
+        .ai-bd__list, .ai-bd__steps { margin: 0; padding: 0 0 0 1.2em; font-weight: 400; list-style: disc; font-size: var(--fs-label); line-height: 1.8; color: var(--ink); word-break: keep-all; }
+        .ai-bd__steps { list-style: decimal; }
+        .ai-bd__tool .ai-bd__lead + .ai-bd__list { margin-top: 12px; }
+        .ai-bd__note { margin: 10px 0 0; font-size: var(--fs-label); line-height: 1.7; color: var(--muted); word-break: keep-all; }
+        .ai-bd__tool .ai-bd__label--first { margin-top: 0; }
+        .ai-bd__sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(18px, 3vw, 36px); margin: 0; padding: 0; list-style: none; }
+        .ai-bd__sum strong { font-size: var(--fs-body); }
+        .ai-bd__sum .ai-bd__list { margin-top: 6px; }
+        .ai-bd__outputs.is-natural { grid-template-columns: minmax(0, 640px); }
+        .ai-bd__outputs.is-natural img { aspect-ratio: auto; object-fit: contain; }
         .ai-bd__outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
         .ai-bd__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
         .ai-bd__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
@@ -1899,6 +1912,8 @@
         .ai-bd__outputs img { display: block; width: 100%; height: auto; aspect-ratio: 27 / 40; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
         @media (max-width: 640px) {
             .ai-bd__outputs, .ai-bd__outputs.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .ai-bd__outputs.is-natural { grid-template-columns: minmax(0, 1fr); }
+            .ai-bd__sum { grid-template-columns: minmax(0, 1fr); }
         }
         /* CONTENT PERFORMANCE */
         .ai-perf__lead { color: var(--muted) !important; margin-bottom: 4px !important; }
@@ -2300,7 +2315,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js?v=ai-builder-10" defer></script>
+    <script src="ai-works-data.js?v=ai-builder-12" defer></script>
     <script>
         var SECTIONS = [
             "intro-section",
@@ -2945,11 +2960,11 @@
                     (s.caption ? "<figcaption>" + aiEsc(s.caption) + "</figcaption>" : "") + "</figure>";
             }).join("") + "</div>";
         }
-        function aiOutputs(list, name) {
+        function aiOutputs(list, name, label, natural) {
             if (!list || !list.length) return "";
             /* a row of 5 portrait clips (+ wide films two columns wide) uses 5 columns, so the clips stay small */
             var five = list.some(function (x) { return x.wide; });
-            return '<h4 class="ai-bd__label">OUTPUT</h4><div class="ai-bd__outputs' + (five ? " is-five" : "") + '">' + list.map(function (s, i) {
+            return '<h4 class="ai-bd__label">' + aiEsc(label || "생성 결과물") + '</h4><div class="ai-bd__outputs' + (five ? " is-five" : "") + (natural ? " is-natural" : "") + '">' + list.map(function (s, i) {
                 var alt = s.alt || name + " 결과물 " + (i + 1);
                 /* video result: click-to-play, in place */
                 if (s.video) {
@@ -2960,18 +2975,33 @@
                     '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></button>';
             }).join("") + "</div>";
         }
-        function aiKeywords(list) {
-            return '<ul class="ai-bd__keys">' + (list || []).map(function (k) { return "<li>" + aiEsc(k) + "</li>"; }).join("") + "</ul>";
+        function aiBullets(list, cls) {
+            return list && list.length ? '<ul class="' + (cls || "ai-bd__list") + '">' + list.map(function (k) { return "<li>" + aiEsc(k) + "</li>"; }).join("") + "</ul>" : "";
         }
+        function aiBadge(status) { return status ? '<span class="ai-bd__badge' + (status === "구현" ? "" : " is-dev") + '">' + aiEsc(status) + "</span>" : ""; }
         function renderAiBuilderPage() {
             var B = window.AI_WORKS && window.AI_WORKS.builderPage, root = document.getElementById("aiBuilderPage");
             if (!B || !root) return;
-            root.innerHTML = '<div class="ai-creator-text"><h2>' + aiEsc(B.title) + "</h2><p>" + aiEsc(B.intro) + "</p></div>" +
-                aiKeywords(B.keywords) +
-                B.tools.map(function (t) {
-                    return '<section class="ai-bd__tool"><p class="ai-bd__no">' + aiEsc(t.app) + "</p><h3>" + aiEsc(t.name) + "</h3>" +
-                        '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" + aiKeywords(t.keywords) + aiShots(t.shots, t.name) + aiOutputs(t.outputs, t.name) + "</section>";
-                }).join("");
+            var html = '<div class="ai-creator-text"><h2>' + aiEsc(B.title) + "</h2>" +
+                (B.subtitle ? '<p class="ai-bd__sub">' + aiEsc(B.subtitle) + "</p>" : "") + "<p>" + aiEsc(B.intro) + "</p></div>";
+            /* main hub */
+            if (B.hub) html += '<section class="ai-bd__tool"><p class="ai-bd__no">' + aiEsc(B.hub.label || "") + "</p><h3>" + aiEsc(B.hub.name) + "</h3>" +
+                '<p class="ai-bd__lead">' + aiEsc(B.hub.lead) + "</p>" + aiBullets(B.hub.points) + aiShots(B.hub.shots, B.hub.name) + "</section>";
+            /* programs at a glance */
+            html += '<section class="ai-bd__tool"><h4 class="ai-bd__label ai-bd__label--first">주요 프로그램</h4><ul class="ai-bd__sum">' + B.tools.map(function (t) {
+                return "<li><strong>" + aiEsc(t.name) + "</strong>" + aiBadge(t.status) + aiBullets(t.uses) + "</li>";
+            }).join("") + "</ul></section>";
+            /* each program */
+            html += B.tools.map(function (t) {
+                return '<section class="ai-bd__tool"><p class="ai-bd__no">' + aiEsc(t.app) + aiBadge(t.status) + "</p><h3>" + aiEsc(t.name) + "</h3>" +
+                    '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" +
+                    (t.note ? '<p class="ai-bd__note">' + aiEsc(t.note) + "</p>" : "") +
+                    (t.shots && t.shots.length ? '<h4 class="ai-bd__label">실제 실행 화면</h4>' + aiShots(t.shots, t.name) : "") +
+                    (t.steps ? '<h4 class="ai-bd__label">활용 방법</h4><ol class="ai-bd__steps">' + t.steps.map(function (x) { return "<li>" + aiEsc(x) + "</li>"; }).join("") + "</ol>" : "") +
+                    aiOutputs(t.outputs, t.name, "생성 결과물", t.natural) +
+                    aiOutputs(t.demo, t.name, "시연 영상") + "</section>";
+            }).join("");
+            root.innerHTML = html;
         }
         function renderAiMore(key) {
             var D2 = window.AI_WORKS, el = document.getElementById("aiDetail"), g = aiGroupByKey(key);
