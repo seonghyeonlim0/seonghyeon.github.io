@@ -204,6 +204,7 @@ window.AI_WORKS = {
                     { video: true, src: "cases/ai-builder/videos/video-03.mp4", poster: "cases/ai-builder/videos/video-03.jpg", w: 720, h: 1280, title: "파스텔 톤 크림 모델 영상" },
                     { video: true, src: "cases/ai-builder/videos/video-04.mp4", poster: "cases/ai-builder/videos/video-04.jpg", w: 720, h: 1280, title: "눈밭 위 펌프 용기 영상" },
                     { video: true, src: "cases/ai-builder/videos/video-05.mp4", poster: "cases/ai-builder/videos/video-05.jpg", w: 720, h: 1280, title: "크리스마스 선물을 여는 모델과 크림 질감 영상" },
+                    { video: true, src: "cases/ai-builder/videos/video-07.mp4", poster: "cases/ai-builder/videos/video-07.jpg", w: 720, h: 1280, title: "선물 썰매를 끄는 아기 순록 영상" },
                     { video: true, wide: true, src: "cases/ai-builder/videos/brand-film.mp4", poster: "cases/ai-builder/videos/brand-film.jpg", w: 1920, h: 1080, title: "LUNÉVE 브랜드 필름" },
                     { video: true, wide: true, src: "cases/ai-builder/videos/video-06.mp4", poster: "cases/ai-builder/videos/video-06.jpg", w: 1280, h: 720, title: "레드 톤 배경의 모델 필름" }
                 ]
