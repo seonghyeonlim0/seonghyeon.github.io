@@ -106,8 +106,8 @@ window.AI_WORKS = {
                 { title: "BELLY NOT INCLUDED", ig: "DfW-216PppW", views: "2.3만" },
                 { title: "ALMOST MADE IT!", ig: "DfhSAaXPUWT", views: "1.2만" },
                 { title: "SNACKS GONE WILD!", ig: "Df2M6FrP8yX", views: "1.1만" },
-                { title: "SOMETHING'S WRONG...", ig: "DfGeVX3Pw2u", views: "3,598" },
-                { title: "NO BRAKES, NO COFFEE", ig: "DfrsDPwPyLN", views: "1,848" }
+                { title: "BUBBLE TROUBLE!", ig: "DgaPki6vaan", views: "5,170" },
+                { title: "SOMETHING'S WRONG...", ig: "DfGeVX3Pw2u", views: "3,598" }
             ]
         },
         {
