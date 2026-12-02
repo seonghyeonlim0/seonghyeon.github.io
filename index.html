@@ -1892,12 +1892,13 @@
         .ai-bd__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
         .ai-bd__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
         .ai-bd__outputs .ai-media { aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; }
+        .ai-bd__outputs.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
         .ai-bd__outputs .ai-bd__wide { grid-column: span 2; }
         .ai-bd__outputs .ai-bd__wide .ai-media { aspect-ratio: 16 / 9; }
         .ai-bd__outputs .ai-media > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border: 0; border-radius: 0; }
         .ai-bd__outputs img { display: block; width: 100%; height: auto; aspect-ratio: 27 / 40; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
         @media (max-width: 640px) {
-            .ai-bd__outputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .ai-bd__outputs, .ai-bd__outputs.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
         }
         /* CONTENT PERFORMANCE */
         .ai-perf__lead { color: var(--muted) !important; margin-bottom: 4px !important; }
@@ -2299,7 +2300,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js?v=ai-builder-8" defer></script>
+    <script src="ai-works-data.js?v=ai-builder-9" defer></script>
     <script>
         var SECTIONS = [
             "intro-section",
@@ -2946,7 +2947,9 @@
         }
         function aiOutputs(list, name) {
             if (!list || !list.length) return "";
-            return '<h4 class="ai-bd__label">OUTPUT</h4><div class="ai-bd__outputs">' + list.map(function (s, i) {
+            /* a row of 5 portrait clips (+ wide films two columns wide) uses 5 columns, so the clips stay small */
+            var five = list.some(function (x) { return x.wide; });
+            return '<h4 class="ai-bd__label">OUTPUT</h4><div class="ai-bd__outputs' + (five ? " is-five" : "") + '">' + list.map(function (s, i) {
                 var alt = s.alt || name + " 결과물 " + (i + 1);
                 /* video result: click-to-play, in place */
                 if (s.video) {
