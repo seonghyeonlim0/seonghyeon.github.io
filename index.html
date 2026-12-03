@@ -1336,6 +1336,17 @@
             color: var(--ink);
             word-break: keep-all;
         }
+        /* brand films up front: one large, two stacked beside it */
+        .mg-films { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+        .mg-film--main { grid-row: span 2; }
+        .mg-films video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--card); border-radius: 6px; }
+        .mg-film__cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin: 10px 0 0; font-size: var(--fs-role); color: var(--muted); word-break: keep-all; }
+        .mg-film__cap strong { font-size: var(--fs-label); font-weight: 600; color: var(--ink); }
+        .mg-note { margin-left: 10px; font-size: var(--fs-role); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--muted); word-break: keep-all; }
+        @media (max-width: 640px) {
+            .mg-films { grid-template-columns: minmax(0, 1fr); }
+            .mg-film--main { grid-row: auto; }
+        }
         /* ---------- AI CREATOR videos ---------- */
         /* ---------- BRAND LAB (formerly BRAND CONCEPTS) ---------- */
         .brand-concepts-section,
@@ -3415,7 +3426,24 @@
                     <p>2D·3D·모션 제작을 활용하여 제품의 구조와 사용 방식을 직관적으로 전달하는 콘텐츠를 기획하고 제작하였습니다. 브랜드 실무 프로젝트부터 개인 작업까지 다양한 제품군의 3D·모션 콘텐츠를 진행하며, 기획과 제작 전반을 아우르는 작업을 진행할 수 있습니다.</p>
                 </div>
                 <div class="ai-block">
-                    <h3 class="ai-block__label">WORK EXPERIENCE</h3>
+                    <h3 class="ai-block__label">BRAND FILM</h3>
+                    <ul class="mg-films">
+                        <li class="mg-film--main">
+                            <video src="cases/queenlabel/ql-brandfilm.mp4" poster="cases/motion/ql-brandfilm-poster.jpg" controls playsinline preload="none" aria-label="QUEENLABEL 대용량 제습기 브랜드 필름"></video>
+                            <p class="mg-film__cap"><strong>QUEENLABEL</strong><span>대용량 제습기 브랜드 필름</span></p>
+                        </li>
+                        <li>
+                            <video src="cases/steamvac/sv-motion.mp4" poster="cases/motion/sv-motion-poster.jpg" controls playsinline preload="none" aria-label="QUEENLABEL 스팀청소기 사용 장면"></video>
+                            <p class="mg-film__cap"><strong>QUEENLABEL</strong><span>스팀청소기 사용 장면</span></p>
+                        </li>
+                        <li>
+                            <video src="cases/steamvac/sv-guide.mp4" poster="cases/motion/sv-guide-poster.jpg" controls playsinline preload="none" aria-label="QUEENLABEL 스팀청소기 기능 소개"></video>
+                            <p class="mg-film__cap"><strong>QUEENLABEL</strong><span>스팀청소기 기능 소개</span></p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="ai-block">
+                    <h3 class="ai-block__label">WORK EXPERIENCE <small class="mg-note">(이미지를 클릭하시면 프로젝트를 볼 수 있습니다.)</small></h3>
                     <div class="mg-grid">
                     <a class="mg-card" href="#/case/queenlabel" onclick="showCaseQueenlabel(); return false;">
                         <span class="mg-thumb"><img src="image1.jpg" alt="QUEENLABEL 대용량 제습기" loading="lazy" decoding="async"></span>
