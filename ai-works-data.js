@@ -111,22 +111,8 @@ window.AI_WORKS = {
             ]
         },
         {
-            key: "joseon-archive",
-            readMore: {   /* content of the Read More page card */
-                title: "조선의 모든 것",
-                subtitle: "조선시대 상상 콘텐츠",
-                category: "CREATIVE STORYTELLING",
-                year: "2026",
-                plan: "현대의 제품과 문화를 조선시대에 적용한다는 상상에서 출발한 AI 숏폼입니다. 전통적인 소재와 시대적 배경을 활용해 익숙한 아이디어를 색다른 비주얼과 움직임으로 구현했습니다."
-            },
-            cover: { title: "조선의 모든 것", poster: "videos/posters/joseon-cover.jpg", w: 941, h: 1672, still: true },   /* thumbnail on the main AI WORKS page (image only) */
-            label: "조선의 모든 것",
-            title: "조선의 모든 것",
-            series: "joseon"
-        },
-        {
             key: "concept-works",
-            aliases: ["ai-experiments", "what-if", "stock", "experiments"],   /* old addresses that now open this page */
+            aliases: ["joseon-archive", "ai-experiments", "what-if", "stock", "experiments"],   /* old addresses that now open this page */
             readMore: {   /* content of the Read More page card */
                 title: "CONCEPT WORKS",
                 subtitle: "Concept & Visual Exploration",
@@ -160,6 +146,19 @@ window.AI_WORKS = {
                         { title: "상승하는 코인", src: "videos/Final_2.mp4",           poster: "videos/posters/Final_2.jpg",           w: 720,  h: 1280 },
                         { title: "동전으로 쌓은 도시", src: "videos/finance-gold-coin.mp4", poster: "videos/posters/finance-gold-coin.jpg", w: 1080, h: 1920 },
                         { title: "미래로 향하는 거리", src: "videos/finance-premium.mp4",   poster: "videos/posters/finance-premium.jpg",   w: 1080, h: 1920 }
+                    ]
+                },
+                {
+                    title: "JOSEON",
+                    tagline: "조선시대 상상 콘텐츠",
+                    plan: "현대의 제품과 문화를 조선시대에 적용한다는 상상에서 출발한 AI 숏폼입니다. 전통적인 소재와 시대적 배경을 활용해 익숙한 아이디어를 색다른 비주얼과 움직임으로 구현했습니다.",
+                    videos: [
+                        { title: "다음 축제에는 오시겠습니까?", src: "videos/gimyo-festival.mp4", poster: "videos/posters/gimyo-festival.jpg", w: 1080, h: 1920 },
+                        { title: "조선의 기묘한 숨바꼭질", src: "videos/hide-and-seek.mp4", poster: "videos/posters/hide-and-seek.jpg", w: 1080, h: 1920 },
+                        { title: "조선에서 종 치는 법", src: "videos/joseon-bell.mp4", poster: "videos/posters/joseon-bell.jpg?v=2", w: 720, h: 1280 },
+                        { title: "조선시대 도미노", src: "videos/joseon-domino.mp4", poster: "videos/posters/joseon-domino.jpg?v=2", w: 720, h: 1280 },
+                        { title: "조선시대 로켓배송", src: "videos/joseon-rocket.mp4", poster: "videos/posters/joseon-rocket.jpg?v=2", w: 1080, h: 1920 },
+                        { title: "조선에서 약과 사는 법", src: "videos/joseon-vending.mp4", poster: "videos/posters/joseon-vending.jpg?v=2", w: 1080, h: 1920 }
                     ]
                 }
             ]
@@ -323,28 +322,6 @@ window.AI_WORKS = {
             category: "WHAT IF..?",
             videos: [
                 { title: "PORSCHE X 전동 드릴", src: "videos/PORSHE.mp4", poster: "videos/posters/PORSHE.jpg", w: 1080, h: 1916 }
-            ]
-        },
-
-        /* ---- JOSEON CONTENT → one series card; detail lists every video ---- */
-        "joseon": {
-            title: "조선 — 익숙한 것의 낯선 해석",
-            summary: "전통적인 공간과 소재를 현대적인 시선으로 재구성한 AI 영상 시리즈.",
-            category: "조선의 모든 것",
-            series: true,
-            /* first video = representative work shown on the main page.
-               video order = display order */
-            videos: [
-                { title: "기묘한 축제",          src: "videos/gimyo-festival.mp4", poster: "videos/posters/gimyo-festival.jpg", w: 1080, h: 1920 },
-                { title: "기묘한 숨바꼭질",        src: "videos/hide-and-seek.mp4",  poster: "videos/posters/hide-and-seek.jpg",  w: 1080, h: 1920 },
-                { title: "인형뽑기",             src: "videos/injeong-ppopgi.mp4", poster: "videos/posters/injeong-ppopgi.jpg", w: 720,  h: 1280 },
-                { title: "MIU MIU X 꽃신",       src: "videos/miumiu-kkotsin.mp4", poster: "videos/posters/miumiu-kkotsin.jpg", w: 1080, h: 1920 },
-                { title: "BVLGARI X 청자",       src: "videos/bulgari.mp4",        poster: "videos/posters/bulgari.jpg",        w: 1080, h: 1920 },
-                { title: "ZIPPO X 화로대",       src: "videos/zippo-hwarotae.mp4", poster: "videos/posters/zippo-hwarotae.jpg", w: 1080, h: 1920 },
-                { title: "조선의 종 치는 법",     src: "videos/joseon-bell.mp4",    poster: "videos/posters/joseon-bell.jpg?v=2",    w: 720,  h: 1280 },
-                { title: "기와가 쓰러지는 날",     src: "videos/joseon-domino.mp4",  poster: "videos/posters/joseon-domino.jpg?v=2",  w: 720,  h: 1280 },
-                { title: "조선의 빠른 배송",      src: "videos/joseon-rocket.mp4",  poster: "videos/posters/joseon-rocket.jpg?v=2",  w: 1080, h: 1920 },
-                { title: "조선의 자동판매기",     src: "videos/joseon-vending.mp4", poster: "videos/posters/joseon-vending.jpg?v=2", w: 1080, h: 1920 }
             ]
         }
     },
