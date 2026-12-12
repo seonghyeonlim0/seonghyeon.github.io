@@ -27,10 +27,10 @@ window.AI_WORKS = {
 
     /* CONTENT PERFORMANCE block (shown under OUTPUT on groups that have a `performance` object).
        Title / lead are shared; `stats` and `links` are set per account on the group.
-       Per-video `views` are Instagram reel counts read on 2026-11-24 (Instagram rounds large
+       Per-video `views` are Instagram reel counts read on 2026-12-12 (Instagram rounds large
        values, e.g. "4.4만"); likes are not stored, the Instagram embed shows them live.
-       Account totals = sum of all reel views of that account on 2026-11-24:
-         UNKL 67 reels ~94,500 -> "92,000+"   |   Beom Doryeong 21 reels ~122,300 -> "121,000+"
+       Account totals = sum of all reel views of that account on 2026-12-12:
+         UNKL 75 reels ~127,700 -> "125,000+"   |   Beom Doryeong 26 reels ~152,400 -> "150,000+"
        (rounded down with a margin for Instagram's rounding).
        Videos with 10,000+ views are always included in OUTPUT. */
     performance: {
@@ -60,7 +60,7 @@ window.AI_WORKS = {
             },
             performance: {   /* CONTENT PERFORMANCE of this account only */
                 stats: [
-                    { value: "121,000+", label: "범도령 계정 총 조회수 (릴스 합산)" },
+                    { value: "150,000+", label: "범도령 계정 총 조회수 (릴스 합산)" },
                     { value: "Organic", label: "광고비 없이 자연 유입 중심 운영" }
                 ],
                 links: [{ label: "범도령", url: "https://www.instagram.com/beomdoryeong/reels/" }]
@@ -70,11 +70,11 @@ window.AI_WORKS = {
             title: "범도령",
             videos: [
                 { title: "맷돌", ig: "DfV7P55TyPE", views: "4.4만" },
-                { title: "활쏘기", ig: "Df4lHjDNBaL", views: "3만" },
-                { title: "말타기", ig: "DfqjckiN6ms", views: "4,374" },
-                { title: "대장간", ig: "DfBV3QzTv1s", views: "4,332" },
-                { title: "도자기", ig: "DfGdQoyzh_8", views: "3,444" },
-                { title: "산군", ig: "DfJHYDMpWJU", views: "3,438" }
+                { title: "활쏘기", ig: "Df4lHjDNBaL", views: "3.1만" },
+                { title: "소 끌기", ig: "DgfXNuuBU77", views: "1.5만" },
+                { title: "줄다리기", ig: "DgSfhFFt0NU", views: "5,495" },
+                { title: "말타기", ig: "DfqjckiN6ms", views: "4,405" },
+                { title: "대장간", ig: "DfBV3QzTv1s", views: "4,344" }
             ]
         },
         {
@@ -93,7 +93,7 @@ window.AI_WORKS = {
             },
             performance: {   /* CONTENT PERFORMANCE of this account only */
                 stats: [
-                    { value: "92,000+", label: "UNKL 계정 총 조회수 (릴스 합산)" },
+                    { value: "125,000+", label: "UNKL 계정 총 조회수 (릴스 합산)" },
                     { value: "Organic", label: "광고비 없이 자연 유입 중심 운영" }
                 ],
                 links: [{ label: "UNKL", url: "https://www.instagram.com/unkl.ush/reels/" }]
@@ -104,10 +104,10 @@ window.AI_WORKS = {
             videos: [
                 { title: "HOLD ON TIGHT!", ig: "DfcIcjPPo56", views: "2.6만" },
                 { title: "BELLY NOT INCLUDED", ig: "DfW-216PppW", views: "2.3만" },
+                { title: "GIVE IT BACK!", ig: "DgfZHMHvL3G", views: "1.7만" },
                 { title: "ALMOST MADE IT!", ig: "DfhSAaXPUWT", views: "1.2만" },
                 { title: "SNACKS GONE WILD!", ig: "Df2M6FrP8yX", views: "1.1만" },
-                { title: "BUBBLE TROUBLE!", ig: "DgaPki6vaan", views: "5,170" },
-                { title: "SOMETHING'S WRONG...", ig: "DfGeVX3Pw2u", views: "3,598" }
+                { title: "BUBBLE TROUBLE!", ig: "DgaPki6vaan", views: "5,842" }
             ]
         },
         {
