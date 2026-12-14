@@ -200,7 +200,6 @@ window.AI_WORKS = {
             {
                 name: "포스터 디자인 자동화", app: "PosterStudio · KEY VISUAL 제작", status: "구현",
                 lead: "제품 이미지를 바탕으로 원하는 무드의 광고 포스터를 제작할 수 있습니다.",
-                note: "화면과 첫 번째 결과물은 녹두 클렌징폼을 소재로 만든 개인 콘셉트 작업이며, 실제 광고 의뢰 작업이 아닙니다.",
                 uses: ["제품 · 레퍼런스 기반 비주얼 제작", "광고 키비주얼 및 포스터 생성", "카피 및 타이포그래피 적용"],
                 shots: [
                     { src: "cases/ai-builder/screens/poster-save.jpg?v=1214e", w: 1484, h: 861, alt: "녹두 클렌징폼 세안 이미지를 만든 KEY VISUAL 화면" }
@@ -221,7 +220,6 @@ window.AI_WORKS = {
             {
                 name: "영상 제작", app: "VideoStudio", status: "구현",
                 lead: "위에서 제작한 디자인을 바탕으로 바로 영상까지 제작할 수 있습니다.",
-                note: "화면과 첫 번째 결과물은 녹두 클렌징폼을 소재로 만든 개인 콘셉트 작업이며, 실제 광고 의뢰 작업이 아닙니다.",
                 uses: ["시작 · 끝 이미지 기반 영상 생성", "레퍼런스 이미지를 활용한 장면 연출", "AI 영상 생성 프롬프트 작성"],
                 shots: [
                     { src: "cases/ai-builder/screens/video-work.jpg?v=1214e", w: 1920, h: 1009, alt: "같은 이미지로 만든 영상을 재생 중인 VideoStudio 화면" }
