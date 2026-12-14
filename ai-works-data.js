@@ -49,6 +49,8 @@ window.AI_WORKS = {
             key: "beomdoryeong",
             readMore: {   /* content of the Read More page card */
                 title: "BEOM DORYEONG",
+                fill: "B04",
+                highlight: { stat: "계정 릴스 합산 15만 회 이상", note: "계정 전체 릴스를 합산한 자체 집계입니다. 아래 OUTPUT의 6편은 그중 조회수가 높은 대표작입니다.", reel: "DfV7P55TyPE", caption: "대표 릴스 — 맷돌", goto: "aib-performance", gotoLabel: "이 계정의 성과 분석 화면 보기" },
                 subtitle: "조선 호랑이 캐릭터 IP 애니메이션",
                 category: "CHARACTER IP",
                 year: "2026",
@@ -81,6 +83,8 @@ window.AI_WORKS = {
             key: "unkl",
             readMore: {   /* content of the Read More page card */
                 title: "UNKL&ANTY",
+                fill: "C14",
+                highlight: { stat: "계정 릴스 합산 12.5만 회 이상", note: "서로 다른 두 캐릭터의 관계와 예상치 못한 반전에 집중한 시리즈입니다. 조회수는 인스타그램 릴스 자체 집계이며 틱톡은 합산하지 않았습니다." },
                 subtitle: "오리지널 캐릭터 애니메이션",
                 category: "CHARACTER IP",
                 year: "2026",
@@ -115,6 +119,12 @@ window.AI_WORKS = {
             aliases: ["joseon-archive", "ai-experiments", "what-if", "stock", "experiments"],   /* old addresses that now open this page */
             readMore: {   /* content of the Read More page card */
                 title: "CONCEPT WORKS",
+                fill: "C15",
+                picks: [
+                    { series: "WHAT IF..?", title: "한국타이어 X 나침반", src: "videos/Reels2.mp4", poster: "videos/posters/Reels2.jpg", w: 862, h: 1076 },
+                    { series: "MONEY TALK", title: "쏟아지는 금화", src: "videos/Final.mp4", poster: "videos/posters/Final.jpg", w: 720, h: 1280 },
+                    { series: "JOSEON", title: "다음 축제에는 오시겠습니까?", src: "videos/gimyo-festival.mp4", poster: "videos/posters/gimyo-festival.jpg", w: 1080, h: 1920 }
+                ],
                 subtitle: "Concept & Visual Exploration",
                 category: "VISUAL EXPERIMENT",
                 year: "2026",
@@ -125,7 +135,7 @@ window.AI_WORKS = {
                 ]
             },
             /* main-page card: still image only (replace videos/posters/concept-works-cover.jpg to change it) */
-            cover: { title: "CONCEPT WORKS", poster: "videos/posters/concept-works-cover.jpg", w: 941, h: 1672, still: true },
+            cover: { title: "CONCEPT WORKS — 한국타이어 X 나침반", poster: "videos/posters/Reels2.jpg", w: 862, h: 1076, still: true },
             label: "CONCEPT WORKS",
             title: "CONCEPT WORKS",
             /* SERIES: add a new experiment by appending one object here (title, tagline, plan, note + projects/videos).
@@ -171,6 +181,7 @@ window.AI_WORKS = {
        To add a program: append one object to `tools` (status "구현" or "개발 중"). Empty parts are not shown. */
     builderPage: {
         title: "AI BUILDER",
+        fill: "C16",
         subtitle: "AI Workflow & Automation",
         intro: "콘텐츠 기획, 제작, 분석 등 실무 과정에서 발생하는 반복적인 업무를 줄이고, 보다 빠르고 편리하게 작업할 수 있도록 AI 기반 업무 자동화 프로그램을 직접 개발하고 활용합니다.",
         hub: {
@@ -184,7 +195,7 @@ window.AI_WORKS = {
         },
         tools: [
             {
-                name: "콘텐츠 전략 기획", app: "StrategyStudio", status: "구현",
+                name: "콘텐츠 전략 기획", app: "StrategyStudio", status: "구현", anchor: "aib-plan", short: "기획", caseLabel: "사례 — Genesis X Convertible Concept 브랜드 필름 기획",
                 lead: "브랜드와 제품 정보를 입력해 콘텐츠 기획안을 뽑고, 그 기획안으로 스토리보드 이미지까지 바로 뽑을 수 있습니다.",
                 uses: ["브랜드 · 제품 정보 기반 기획안 작성", "타깃 인사이트와 핵심 메시지 정리", "컷별 스토리보드 이미지 바로 생성"],
                 shots: [
@@ -198,7 +209,7 @@ window.AI_WORKS = {
                 natural: true
             },
             {
-                name: "포스터 디자인 자동화", app: "PosterStudio · KEY VISUAL 제작", status: "구현",
+                name: "포스터 디자인 자동화", app: "PosterStudio · KEY VISUAL 제작", status: "구현", anchor: "aib-poster", short: "포스터", caseLabel: "사례 — 녹두 클렌징폼 개인 콘셉트 (제품 사진 → 포스터)",
                 lead: "제품 이미지를 바탕으로 원하는 무드의 광고 포스터를 제작할 수 있습니다.",
                 uses: ["제품 · 레퍼런스 기반 비주얼 제작", "광고 키비주얼 및 포스터 생성", "카피 및 타이포그래피 적용"],
                 shots: [
@@ -218,7 +229,7 @@ window.AI_WORKS = {
                 ]
             },
             {
-                name: "영상 제작", app: "VideoStudio", status: "구현",
+                name: "영상 제작", app: "VideoStudio", status: "구현", anchor: "aib-video", short: "영상", caseLabel: "사례 — 녹두 클렌징폼 개인 콘셉트 (포스터를 첫 프레임으로 영상 제작)",
                 lead: "위에서 제작한 디자인을 바탕으로 바로 영상까지 제작할 수 있습니다.",
                 uses: ["시작 · 끝 이미지 기반 영상 생성", "레퍼런스 이미지를 활용한 장면 연출", "AI 영상 생성 프롬프트 작성"],
                 shots: [
@@ -238,7 +249,7 @@ window.AI_WORKS = {
                 ]
             },
             {
-                name: "콘텐츠 성과 분석 및 최적화", app: "PerformanceStudio", status: "구현",
+                name: "콘텐츠 성과 분석 및 최적화", app: "PerformanceStudio", status: "구현", anchor: "aib-performance", short: "분석", caseLabel: "사례 — 범도령 계정 데이터 분석 화면", backLabel: "범도령 작업 보기", backHref: "#/ai-creator/more/beomdoryeong", fill: "B05 B06",
                 lead: "콘텐츠 성과 데이터를 가져오면 AI 코치가 다음 콘텐츠의 개선 방향을 제안합니다.",
                 uses: ["인스타그램 · 파일로 성과 데이터 가져오기", "AI 코치의 개선 방향과 실험 제안", "콘텐츠별 성과 요약 · 비교 · 보고서"],
                 shots: [
