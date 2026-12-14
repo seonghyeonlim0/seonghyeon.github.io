@@ -176,23 +176,23 @@ window.AI_WORKS = {
         hub: {
             name: "AI 팀 업무 관리",
             label: "MAIN HUB",
-            lead: "업무별 프로그램을 한 화면에서 열고 오갈 수 있는 메인 허브입니다.",
-            points: ["업무 지도에서 프로그램 선택", "콘텐츠 전략 → 포스터 · 영상 → 성과 분석으로 이어지는 캠페인 흐름", "포스터 결과를 영상 제작의 시작 이미지로 바로 전달"],
+            lead: "AI 팀원에게 일을 맡기듯 업무별 프로그램을 열고 오갈 수 있는 메인 허브입니다.",
+            points: ["사무실 화면에서 팀원을 골라 업무 맡기기", "기획 · 디자인 · 영상 · 분석팀으로 나눈 프로그램 구성", "포스터 결과를 영상 제작의 시작 이미지로 바로 전달"],
             shots: [
-                { src: "cases/ai-builder/screens/hub.jpg", w: 1484, h: 861, alt: "AI 팀 업무 관리 메인 허브 화면" }
+                { src: "cases/ai-builder/screens/hub.jpg?v=1214", w: 1484, h: 861, alt: "AI 팀 업무 관리 메인 허브 화면" }
             ]
         },
         tools: [
             {
                 name: "콘텐츠 전략 기획", app: "StrategyStudio", status: "구현",
-                lead: "브랜드와 제품 정보를 입력하면 콘텐츠 기획안과 스토리보드를 만들 수 있습니다.",
-                uses: ["브랜드 · 제품 정보 기반 기획안 작성", "타깃 인사이트와 핵심 메시지 정리", "서사 구조 · 씬별 연출 노트 · 스토리보드"],
+                lead: "브랜드와 제품 정보를 입력해 콘텐츠 기획안을 뽑고, 그 기획안으로 스토리보드 이미지까지 바로 뽑을 수 있습니다.",
+                uses: ["브랜드 · 제품 정보 기반 기획안 작성", "타깃 인사이트와 핵심 메시지 정리", "컷별 스토리보드 이미지 바로 생성"],
                 shots: [
-                    { src: "cases/ai-builder/screens/strategy.jpg", w: 1484, h: 861, alt: "콘텐츠 전략 기획 프로그램 실행 화면" }
+                    { src: "cases/ai-builder/screens/strategy.jpg?v=1214c", w: 1920, h: 1009, alt: "Genesis X Convertible Concept 브랜드 필름 기획안 화면" }
                 ],
-                steps: ["브랜드 정보와 전략 유형을 입력합니다.", "‘콘텐츠 기획’을 눌러 기획안 카드를 만듭니다.", "기획안을 저장하거나 복사해 포스터 · 영상 제작으로 이어갑니다."],
+                steps: ["브랜드 정보와 전략 유형을 입력합니다.", "‘콘텐츠 기획’을 눌러 기획안 카드를 만듭니다.", "프레임 비율과 컷 수를 정하고 ‘컷별 이미지 만들기’로 스토리보드 이미지를 뽑습니다."],
                 outputs: [
-                    { src: "cases/ai-builder/outputs/storyboard-01.jpg", w: 1374, h: 1145, alt: "기획안으로 만든 6컷 스토리보드 시트" }
+                    { src: "cases/ai-builder/outputs/storyboard-genesis.jpg", w: 1936, h: 1464, alt: "Genesis X Convertible Concept 기획안으로 만든 컷별 스토리보드 이미지" }
                 ],
                 outputsLabel: "스토리보드",
                 natural: true
@@ -200,12 +200,14 @@ window.AI_WORKS = {
             {
                 name: "포스터 디자인 자동화", app: "PosterStudio · KEY VISUAL 제작", status: "구현",
                 lead: "제품 이미지를 바탕으로 원하는 무드의 광고 포스터를 제작할 수 있습니다.",
+                note: "화면과 첫 번째 결과물은 녹두 클렌징폼을 소재로 만든 개인 콘셉트 작업이며, 실제 광고 의뢰 작업이 아닙니다.",
                 uses: ["제품 · 레퍼런스 기반 비주얼 제작", "광고 키비주얼 및 포스터 생성", "카피 및 타이포그래피 적용"],
                 shots: [
-                    { src: "cases/ai-builder/screens/poster-save.jpg", w: 1484, h: 861, alt: "인쇄 크기 설정과 포스터 내보내기 화면" }
+                    { src: "cases/ai-builder/screens/poster-save.jpg?v=1214e", w: 1484, h: 861, alt: "녹두 클렌징폼 세안 이미지를 만든 KEY VISUAL 화면" }
                 ],
                 steps: ["제품 이미지와 배경 무드를 넣고 ‘포스터 생성’을 누릅니다.", "만들어진 시안 중 하나를 고르고 카피를 올립니다.", "‘확인 · 저장’에서 인쇄 크기로 내보내거나 영상 제작으로 보냅니다."],
                 outputs: [
+                    { src: "cases/ai-builder/outputs/design-10.webp", w: 1333, h: 2000, alt: "녹두 클렌징폼 세안 모델 콘셉트 이미지" },
                     { src: "cases/ai-builder/outputs/design-01.webp", w: 1350, h: 2000, alt: "무지개와 구름 배경의 튜브 제품 포스터" },
                     { src: "cases/ai-builder/outputs/design-02.webp", w: 1350, h: 2000, alt: "얼음과 물방울을 활용한 튜브 제품 포스터" },
                     { src: "cases/ai-builder/outputs/design-03.webp", w: 1351, h: 2000, alt: "창가에서 튜브 제품을 손에 든 연출 컷" },
@@ -219,12 +221,14 @@ window.AI_WORKS = {
             {
                 name: "영상 제작", app: "VideoStudio", status: "구현",
                 lead: "위에서 제작한 디자인을 바탕으로 바로 영상까지 제작할 수 있습니다.",
+                note: "화면과 첫 번째 결과물은 녹두 클렌징폼을 소재로 만든 개인 콘셉트 작업이며, 실제 광고 의뢰 작업이 아닙니다.",
                 uses: ["시작 · 끝 이미지 기반 영상 생성", "레퍼런스 이미지를 활용한 장면 연출", "AI 영상 생성 프롬프트 작성"],
                 shots: [
-                    { src: "cases/ai-builder/screens/video-work.jpg", w: 1484, h: 861, alt: "완성된 영상 작업을 연 VideoStudio 화면" }
+                    { src: "cases/ai-builder/screens/video-work.jpg?v=1214e", w: 1920, h: 1009, alt: "같은 이미지로 만든 영상을 재생 중인 VideoStudio 화면" }
                 ],
                 steps: ["포스터 결과나 제품 이미지를 시작 이미지로 넣습니다.", "원하는 움직임을 짧게 적고 AI 프롬프트를 확인합니다.", "영상 설정과 크레딧을 확인한 뒤 영상을 만들어 재생하고 저장합니다."],
                 outputs: [
+                    { video: true, src: "cases/ai-builder/videos/video-09.mp4", poster: "cases/ai-builder/videos/video-09.jpg", w: 720, h: 1280, title: "녹두 클렌징폼 세안 콘셉트 영상" },
                     { video: true, src: "cases/ai-builder/videos/video-01.mp4", poster: "cases/ai-builder/videos/video-01.jpg", w: 720, h: 1280, title: "구름과 비눗방울 배경의 크림 용기 영상" },
                     { video: true, src: "cases/ai-builder/videos/video-02.mp4", poster: "cases/ai-builder/videos/video-02.jpg", w: 720, h: 1280, title: "블루 톤 공간의 크림 모델 영상" },
                     { video: true, src: "cases/ai-builder/videos/video-03.mp4", poster: "cases/ai-builder/videos/video-03.jpg", w: 720, h: 1280, title: "파스텔 톤 크림 모델 영상" },
@@ -237,16 +241,14 @@ window.AI_WORKS = {
             },
             {
                 name: "콘텐츠 성과 분석 및 최적화", app: "PerformanceStudio", status: "구현",
-                lead: "콘텐츠 성과 데이터를 올리면 성과를 정리하고 개선 방향까지 찾을 수 있습니다.",
-                uses: ["콘텐츠 성과 데이터 분석", "콘텐츠별 성과 비교", "A/B 테스트 및 개선 방향 제안"],
-                note: "아래 화면은 프로그램에 내장된 테스트용 가상 데이터(샘플)로 보여드리는 예시이며, 실제 성과 수치가 아닙니다.",
+                lead: "콘텐츠 성과 데이터를 가져오면 AI 코치가 다음 콘텐츠의 개선 방향을 제안합니다.",
+                uses: ["인스타그램 · 파일로 성과 데이터 가져오기", "AI 코치의 개선 방향과 실험 제안", "콘텐츠별 성과 요약 · 비교 · 보고서"],
                 shots: [
-                    { src: "cases/ai-builder/screens/performance-1-upload.jpg", w: 1484, h: 861, alt: "성과 데이터 올리기 화면(샘플 데이터)", caption: "① 올리기 — CSV · 엑셀 · 성과 캡처 올리기 (샘플 데이터)" },
-                    { src: "cases/ai-builder/screens/performance-2-summary.jpg", w: 1484, h: 861, alt: "전체 성과 요약 화면(샘플 데이터)", caption: "② 보기 — 목표 대비 성과 요약 (샘플 데이터)" },
-                    { src: "cases/ai-builder/screens/performance-3-abtest.jpg", w: 1484, h: 861, alt: "A/B 테스트 설계 화면(샘플 데이터)", caption: "② 보기 — A/B 테스트 설계 (샘플 데이터)" },
-                    { src: "cases/ai-builder/screens/performance-4-improve.jpg", w: 1484, h: 861, alt: "문제 정의와 개선 방향 화면(샘플 데이터)", caption: "③ 개선하기 — 데이터 기반 문제 정의 (샘플 데이터)" }
+                    { src: "cases/ai-builder/screens/performance-1-upload.jpg?v=1214", w: 1484, h: 861, alt: "성과 데이터 올리기 화면", caption: "① 올리기 — 인스타그램 가져오기, CSV · 엑셀 · 성과 캡처" },
+                    { src: "cases/ai-builder/screens/performance-2-coach.jpg?v=1214", w: 1484, h: 861, alt: "AI 코치의 개선 제안 화면", caption: "② AI 코치 — 진행 중인 실험과 다음 게시물 개선점" },
+                    { src: "cases/ai-builder/screens/performance-3-numbers.jpg?v=1214", w: 1484, h: 861, alt: "전체 성과 요약 화면", caption: "③ 숫자 보기 — 전체 성과 요약과 상위 콘텐츠" }
                 ],
-                steps: ["플랫폼에서 내려받은 성과 파일이나 캡처를 올립니다.", "‘보기’에서 요약, 콘텐츠별 비교, 퍼널·전환, A/B 테스트를 확인합니다.", "‘개선하기’에서 문제 정의, 가설, 개선 전략을 정리하고 보고서로 만듭니다."]
+                steps: ["인스타그램에서 가져오거나 성과 파일 · 캡처를 올립니다.", "‘AI 코치’에서 다음 게시물에 적용할 개선점과 실험을 확인합니다.", "‘숫자 보기’에서 요약, 콘텐츠 상세, 비교, 보고서를 확인합니다."]
             }
         ]
     },

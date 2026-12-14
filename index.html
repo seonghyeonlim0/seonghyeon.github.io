@@ -1913,6 +1913,9 @@
         .ai-bd__outputs.is-natural { grid-template-columns: minmax(0, 640px); }
         .ai-bd__outputs.is-natural img { aspect-ratio: auto; object-fit: contain; }
         .ai-bd__outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+        /* AI BUILDER video results: a larger play mark with a white ring, so they read as videos at a glance */
+        .ai-bd__outputs .ai-play::before { width: 52px; height: 52px; margin: -26px 0 0 -26px; box-sizing: border-box; background: rgba(0, 0, 0, 0.58); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+        .ai-bd__outputs .ai-play::after { margin: -9px 0 0 -5px; border-width: 9px 0 9px 15px; }
         .ai-bd__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
         .ai-bd__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
         .ai-bd__outputs .ai-media { aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; }
@@ -2326,7 +2329,7 @@
             }
         }
     </style>
-    <script src="ai-works-data.js?v=views-1212" defer></script>
+    <script src="ai-works-data.js?v=ai-builder-1214e" defer></script>
     <script>
         var SECTIONS = [
             "intro-section",
