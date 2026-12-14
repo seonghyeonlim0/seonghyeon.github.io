@@ -50,7 +50,6 @@ window.AI_WORKS = {
             readMore: {   /* content of the Read More page card */
                 title: "BEOM DORYEONG",
                 fill: "B04",
-                highlight: { stat: "계정 릴스 합산 15만 회 이상", note: "계정 전체 릴스를 합산한 자체 집계입니다. 아래 OUTPUT의 6편은 그중 조회수가 높은 대표작입니다.", reel: "DfV7P55TyPE", caption: "대표 릴스 — 맷돌", goto: "aib-performance", gotoLabel: "이 계정의 성과 분석 화면 보기" },
                 subtitle: "조선 호랑이 캐릭터 IP 애니메이션",
                 category: "CHARACTER IP",
                 year: "2026",
@@ -84,7 +83,6 @@ window.AI_WORKS = {
             readMore: {   /* content of the Read More page card */
                 title: "UNKL&ANTY",
                 fill: "C14",
-                highlight: { stat: "계정 릴스 합산 12.5만 회 이상", note: "서로 다른 두 캐릭터의 관계와 예상치 못한 반전에 집중한 시리즈입니다. 조회수는 인스타그램 릴스 자체 집계이며 틱톡은 합산하지 않았습니다." },
                 subtitle: "오리지널 캐릭터 애니메이션",
                 category: "CHARACTER IP",
                 year: "2026",
