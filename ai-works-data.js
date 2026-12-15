@@ -118,11 +118,6 @@ window.AI_WORKS = {
             readMore: {   /* content of the Read More page card */
                 title: "CONCEPT WORKS",
                 fill: "C15",
-                picks: [
-                    { series: "WHAT IF..?", title: "한국타이어 X 나침반", src: "videos/Reels2.mp4", poster: "videos/posters/Reels2.jpg", w: 862, h: 1076 },
-                    { series: "MONEY TALK", title: "쏟아지는 금화", src: "videos/Final.mp4", poster: "videos/posters/Final.jpg", w: 720, h: 1280 },
-                    { series: "JOSEON", title: "다음 축제에는 오시겠습니까?", src: "videos/gimyo-festival.mp4", poster: "videos/posters/gimyo-festival.jpg", w: 1080, h: 1920 }
-                ],
                 subtitle: "Concept & Visual Exploration",
                 category: "VISUAL EXPERIMENT",
                 year: "2026",
