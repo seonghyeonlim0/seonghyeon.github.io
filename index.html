@@ -2373,10 +2373,6 @@
         .cx-out + .nf-camp, .cx-out + .cx-row, .cx-out + .cx-fig { margin-top: 22px; }
         .cx-out > video { max-width: 640px; max-height: 70vh; margin: 0 auto; }
         .cx-note { margin: 8px 0 0; font-size: 12.5px; color: var(--faint); }
-        .cx-chaps { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-        .cx-chap { font: inherit; font-size: 12.5px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
-        .cx-chap b { margin-right: 8px; font-variant-numeric: tabular-nums; }
-        .cx-chap:hover, .cx-chap:focus-visible { border-color: var(--ink); }
         .cx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; margin: 24px 0 0; padding: 18px 20px; background: var(--card); border-radius: 12px; }
         .cx-facts dt { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
         .cx-facts dd { margin: 3px 0 0; font-size: 14px; line-height: 1.5; word-break: keep-all; }
@@ -3404,16 +3400,6 @@
             var id = g.getAttribute("data-goto");
             setTimeout(function () { var t = document.getElementById(id); if (t) t.scrollIntoView({ block: "start" }); }, g.tagName === "A" ? 250 : 0);
         });
-        /* chapter buttons under a film: jump to the scene */
-        document.addEventListener("click", function (e) {
-            var b = e.target.closest && e.target.closest("[data-seek]");
-            if (!b) return;
-            var v = document.getElementById(b.getAttribute("data-seek"));
-            if (!v) return;
-            var t = Number(b.getAttribute("data-t"));
-            function go() { v.currentTime = t; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-            if (v.readyState >= 1) go(); else { v.addEventListener("loadedmetadata", go, { once: true }); v.load(); }
-        });
         document.addEventListener("DOMContentLoaded", function () { applyFill(document); });
 
         /* ---------- Former GIFs: load and play only while on screen ---------- */
@@ -4065,7 +4051,7 @@
                 <section class="cx-sec"><h3>과제와 선택</h3><div><p class="cx-q">전문적인 기술 정보를, 전시 관람객이 바로 이해하는 영상으로 만들 수 있을까?</p><p>디지털 트윈 편에서는 기존 개발 방식과 달라진 점을 비교했습니다.</p><p>지속가능성 편에서는 소재가 재활용에 이르는 과정을 순서대로 보여줬습니다.</p></div></section>
                 <section class="cx-sec"><h3>주요 역할</h3><div><ul class="cx-list"><li>브리프와 기술 자료를 분석해 영상별 핵심 메시지 정리</li><li>콘셉트 · 스토리라인 · 스토리보드 기획</li><li>비주얼 방향 설정과 제작 디렉팅</li><li>일정 관리, 클라이언트 피드백 조율, 최종 검수·납품</li></ul></div></section>
                 <div class="cx-fill" data-fill="B01"></div>
-                <section class="cx-sec cx-sec--wide"><h3>산출물</h3><div><div class="cx-out"><div class="cx-row cx-row--2"><figure class="cx-fig"><video id="v-kumho-dt" src="cases/kumho-tire/digital-twin.mp4" poster="cases/kumho-tire/digital-twin.jpg" controls playsinline preload="metadata"></video><figcaption>디지털 트윈 — 기존 개발 방식과의 비교</figcaption></figure><figure class="cx-fig"><video src="cases/kumho-tire/sustainability.mp4" poster="cases/kumho-tire/sustainability.jpg" controls playsinline preload="metadata"></video><figcaption>지속가능성 — 소재에서 재활용까지</figcaption></figure></div><div class="cx-chaps"><button type="button" class="cx-chap" data-seek="v-kumho-dt" data-t="56"><b>00:56</b>기존 공정의 반복</button><button type="button" class="cx-chap" data-seek="v-kumho-dt" data-t="62"><b>01:02</b>디지털 형상으로 전환</button><button type="button" class="cx-chap" data-seek="v-kumho-dt" data-t="75"><b>01:15</b>성능 예측</button></div></div></div></section>
+                <section class="cx-sec cx-sec--wide"><h3>산출물</h3><div><div class="cx-out"><div class="cx-row cx-row--2"><figure class="cx-fig"><video id="v-kumho-dt" src="cases/kumho-tire/digital-twin.mp4" poster="cases/kumho-tire/digital-twin.jpg" controls playsinline preload="metadata"></video><figcaption>디지털 트윈 — 기존 개발 방식과의 비교</figcaption></figure><figure class="cx-fig"><video src="cases/kumho-tire/sustainability.mp4" poster="cases/kumho-tire/sustainability.jpg" controls playsinline preload="metadata"></video><figcaption>지속가능성 — 소재에서 재활용까지</figcaption></figure></div></div></div></section>
                 <section class="cx-sec"><h3>작업 범위</h3><div><ul class="cx-scope"><li>전시 영상 2편</li><li>2026.03 – 2026.05</li></ul></div></section>
             </div>
             <div class="case-section case-skhynix-amazon-section case-nf cx">
@@ -4206,7 +4192,7 @@
                 <section class="cx-sec"><h3>과제와 선택</h3><div><p class="cx-q">짧은 노출 시간 안에 두 브랜드를 어떻게 함께 인지시킬까?</p><p>「피지컬: 아시아」의 강렬한 분위기와 파워에이드의 에너지 비주얼을 하나의 흐름으로 이었습니다.</p></div></section>
                 <section class="cx-sec"><h3>주요 역할</h3><div><ul class="cx-list"><li>범퍼 광고 구성 기획</li><li>브랜드와 프로그램의 연결 포인트 설정</li><li>비주얼·모션 방향 기획과 제작 디렉팅</li><li>결과물 검수·납품</li></ul></div></section>
                 <div class="cx-fill" data-fill="A06 A07"></div>
-                <section class="cx-sec cx-sec--wide"><h3>산출물</h3><div><div class="cx-out"><video id="v-physical" src="cases/powerade-physical/preview.mp4" controls playsinline preload="metadata"></video><div class="cx-chaps"><button type="button" class="cx-chap" data-seek="v-physical" data-t="3"><b>00:03</b>실루엣 인트로</button><button type="button" class="cx-chap" data-seek="v-physical" data-t="10"><b>00:10</b>대결 장면과 카피</button><button type="button" class="cx-chap" data-seek="v-physical" data-t="17"><b>00:17</b>제품 컷</button><button type="button" class="cx-chap" data-seek="v-physical" data-t="19"><b>00:19</b>협업 타이틀</button></div></div></div></section>
+                <section class="cx-sec cx-sec--wide"><h3>산출물</h3><div><div class="cx-out"><video id="v-physical" src="cases/powerade-physical/preview.mp4" controls playsinline preload="metadata"></video></div></div></section>
                 <section class="cx-sec"><h3>작업 범위</h3><div><ul class="cx-scope"><li>브랜디드 범퍼 광고</li><li>2025.09 – 2025.10</li></ul></div></section>
             </div>
             <div class="case-section case-ambasa-section case-nf cx">
