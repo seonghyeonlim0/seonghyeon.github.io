@@ -168,46 +168,6 @@ window.PORTFOLIO_FILL = {
             }
         }
     },
-    "B05": {
-        "fields": {
-            "B05.1": {
-                "label": "데이터 범위",
-                "value": ""
-            },
-            "B05.2": {
-                "label": "데이터 범위",
-                "value": ""
-            },
-            "B05.3": {
-                "label": "데이터 범위",
-                "value": ""
-            }
-        }
-    },
-    "B06": {
-        "fields": {
-            "B06.1": {
-                "label": "첫 1초 실험",
-                "value": ""
-            },
-            "B06.2": {
-                "label": "첫 1초 실험",
-                "value": ""
-            },
-            "B06.3": {
-                "label": "첫 1초 실험",
-                "value": ""
-            },
-            "B06.4": {
-                "label": "첫 1초 실험",
-                "value": ""
-            },
-            "B06.5": {
-                "label": "첫 1초 실험",
-                "value": ""
-            }
-        }
-    },
     "C01": {
         "fields": {
             "C01.1": {
@@ -372,30 +332,6 @@ window.PORTFOLIO_FILL = {
         "fields": {
             "C15.1": {
                 "label": "선정 이유",
-                "value": ""
-            }
-        }
-    },
-    "C16": {
-        "fields": {
-            "C16.1": {
-                "label": "개발 범위",
-                "value": ""
-            },
-            "C16.2": {
-                "label": "개발 범위",
-                "value": ""
-            },
-            "C16.3": {
-                "label": "개발 범위",
-                "value": ""
-            },
-            "C16.4": {
-                "label": "개발 범위",
-                "value": ""
-            },
-            "C16.5": {
-                "label": "개발 범위",
                 "value": ""
             }
         }

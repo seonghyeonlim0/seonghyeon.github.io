@@ -286,7 +286,7 @@
         }
 
         .motion-graphic-section, .contact-section,
-        .project-manager-section, .brand-concepts-section, .brand-concept-detail-section, .ai-creator-section, .ai-detail-section, .ai-builder-section, .case-section {
+        .project-manager-section, .brand-concepts-section, .brand-concept-detail-section, .ai-creator-section, .ai-detail-section, .case-section {
             display: none;
         }
 
@@ -1191,7 +1191,7 @@
         .exp-list time { font-size: 12px; color: var(--faint); white-space: nowrap; }
         .home-routes {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 10px;
         }
         .route-item { display: flex; flex-direction: column; align-items: flex-start; padding-right: 16px; }
@@ -1218,7 +1218,7 @@
         @media (max-width: 1439px) {
             .skill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
             .skill-card:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* 5th card spans the full row */
-            .home-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
+            .home-routes { gap: 28px 10px; }
             .route-item p { max-width: 230px; }
         }
         @media (max-width: 900px) {
@@ -1659,10 +1659,6 @@
         }
         .ai-creator-section,
         .ai-detail-section,
-        .ai-builder-section {
-            width: 100%;
-            max-width: 1100px;
-        }
         .ai-creator-text p {
             margin: 0;
         }
@@ -1896,48 +1892,6 @@
             color: var(--muted);
         }
         .ai-stat b { font-weight: 700; color: var(--ink); }
-        /* AI BUILDER page */
-        .ai-bd__keys { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
-        .ai-bd__keys li { padding: 5px 12px; font-size: var(--fs-label); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; }
-        .ai-bd__tool { margin-top: clamp(32px, 4.6vw, 52px); padding-top: clamp(22px, 3vw, 30px); border-top: 1px solid var(--line); }
-        .ai-bd__tool .ai-bd__no { margin: 0 0 6px; font-size: var(--fs-role); letter-spacing: 0.12em; color: var(--muted); }
-        .ai-bd__tool h3 { margin: 0 0 8px; font-size: var(--fs-sub); font-weight: 700; color: var(--ink); }
-        .ai-bd__tool .ai-bd__lead { margin: 0; font-size: var(--fs-body); line-height: 1.7; color: var(--ink); word-break: keep-all; }
-        .ai-bd__shots { display: grid; gap: 16px; margin: 18px 0 0; }
-        .ai-bd__shots figure { margin: 0; }
-        .ai-bd__shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 10px; }
-        .ai-bd__shots figcaption { margin-top: 8px; font-size: var(--fs-role); line-height: 1.5; color: var(--muted); word-break: keep-all; }
-        .ai-bd__tool .ai-bd__label { margin: 28px 0 12px; font-size: var(--fs-role); font-weight: 700; letter-spacing: 0.12em; color: var(--muted); }
-        .ai-bd__sub { margin: 4px 0 0; font-size: var(--fs-sub); color: var(--muted); }
-        .ai-bd__badge { display: inline-block; margin-left: 10px; padding: 1px 9px; font-size: 11px; letter-spacing: 0.04em; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; vertical-align: 1px; }
-        .ai-bd__badge.is-dev { color: var(--ink); border-style: dashed; }
-        .ai-bd__list, .ai-bd__steps { margin: 0; padding: 0 0 0 1.2em; font-weight: 400; list-style: disc; font-size: var(--fs-label); line-height: 1.8; color: var(--ink); word-break: keep-all; }
-        .ai-bd__steps { list-style: decimal; }
-        .ai-bd__tool .ai-bd__lead + .ai-bd__list { margin-top: 12px; }
-        .ai-bd__note { margin: 10px 0 0; font-size: var(--fs-label); line-height: 1.7; color: var(--muted); word-break: keep-all; }
-        .ai-bd__tool .ai-bd__label--first { margin-top: 0; }
-        .ai-bd__sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(18px, 3vw, 36px); margin: 0; padding: 0; list-style: none; }
-        .ai-bd__sum strong { font-size: var(--fs-body); }
-        .ai-bd__sum .ai-bd__list { margin-top: 6px; }
-        .ai-bd__outputs.is-natural { grid-template-columns: minmax(0, 640px); }
-        .ai-bd__outputs.is-natural img { aspect-ratio: auto; object-fit: contain; }
-        .ai-bd__outputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-        /* AI BUILDER video results: a larger play mark with a white ring, so they read as videos at a glance */
-        .ai-bd__outputs .ai-play::before { width: 52px; height: 52px; margin: -26px 0 0 -26px; box-sizing: border-box; background: rgba(0, 0, 0, 0.58); border: 2px solid #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
-        .ai-bd__outputs .ai-play::after { margin: -9px 0 0 -5px; border-width: 9px 0 9px 15px; }
-        .ai-bd__zoom { display: block; width: 100%; margin: 0; padding: 0; border: 0; background: none; cursor: zoom-in; }
-        .ai-bd__zoom:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-        .ai-bd__outputs .ai-media { aspect-ratio: 9 / 16; border-radius: 10px; overflow: hidden; }
-        .ai-bd__outputs.is-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-        .ai-bd__outputs .ai-bd__wide { grid-column: span 2; }
-        .ai-bd__outputs .ai-bd__wide .ai-media { aspect-ratio: 16 / 9; }
-        .ai-bd__outputs .ai-media > img { width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; border: 0; border-radius: 0; }
-        .ai-bd__outputs img { display: block; width: 100%; height: auto; aspect-ratio: 27 / 40; object-fit: cover; border: 1px solid var(--line); border-radius: 10px; }
-        @media (max-width: 640px) {
-            .ai-bd__outputs, .ai-bd__outputs.is-five { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-            .ai-bd__outputs.is-natural { grid-template-columns: minmax(0, 1fr); }
-            .ai-bd__sum { grid-template-columns: minmax(0, 1fr); }
-        }
         /* CONTENT PERFORMANCE */
         .ai-perf__lead { color: var(--muted) !important; margin-bottom: 4px !important; }
         .ai-perf__stats {
@@ -2402,10 +2356,6 @@
         /* ---------- project list ---------- */
         @media (max-width: 900px) {
         }
-        .ai-bd__jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
-        .ai-bd__jump button { font: inherit; font-size: 13px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 7px 18px; cursor: pointer; }
-        .ai-bd__jump button:hover, .ai-bd__jump button:focus-visible { border-color: var(--ink); }
-        .ai-bd__case { margin: 8px 0 0; font-size: 13px; font-weight: 700; color: var(--muted); }
         .ai-rm__stat { margin: 0 0 6px !important; font-size: clamp(24px, 3vw, 32px) !important; font-weight: 800; }
         .ai-rm__reel { width: min(100%, 300px); margin: 16px 0 0; }
         .ai-rm__reel figcaption, .ai-rm__picks figcaption { margin-top: 8px; font-size: 12.5px; color: var(--muted); }
@@ -2423,7 +2373,7 @@
         .case-section.cx.mo .case-media { margin: 0 auto; }
     </style>
     <script src="portfolio-fill.js" defer></script>
-    <script src="ai-works-data.js?v=concept-1215c" defer></script>
+    <script src="ai-works-data.js?v=no-builder" defer></script>
     <script>
         var SECTIONS = [
             "intro-section",
@@ -2432,7 +2382,6 @@
             "brand-concept-detail-section",
             "ai-creator-section",
             "ai-detail-section",
-            "ai-builder-section",
             "contact-section",
             "case-techlove-section",
             "case-wristbrace-section",
@@ -2466,7 +2415,6 @@
             "project-manager-section": "project-manager",
             "motion-graphic-section": "motion-graphic",
             "ai-creator-section": "ai-creator",
-            "ai-builder-section": "ai-builder",
             "contact-section": "contact",
             "case-techlove-section": "case/techlove",
             "case-wristbrace-section": "case/wristbrace",
@@ -2501,8 +2449,8 @@
         SLUG_TO_SECTION["case/powerade-soccer"] = "case-powerade-series-section";
         SLUG_TO_SECTION["case/powerade-product"] = "case-powerade-series-section";
         SLUG_TO_SECTION["case/powerade-baseball"] = "case-powerade-series-section";
-        /* AI BUILDER was first published inside AI WORKS: keep that address working */
-        SLUG_TO_SECTION["ai-creator/more/ai-builder"] = "ai-builder-section";
+        /* the AI BUILDER page was removed: its old addresses open AI WORKS */
+        SLUG_TO_SECTION["ai-builder"] = SLUG_TO_SECTION["ai-creator/more/ai-builder"] = "ai-creator-section";
         /* BRAND LAB was removed: its old addresses open AI WORKS instead of the home page */
         ["brand-lab", "brand-concepts", "brand-lab/luneve", "brand-concepts/luneve", "ai-creator/more/brand-lab"].forEach(function (k) { SLUG_TO_SECTION[k] = "ai-creator-section"; });
         /* browser-tab title per section, so it's not just "LIM, Brand Content Planner" everywhere */
@@ -2511,7 +2459,6 @@
             "project-manager-section": "Brand Projects — LIM",
             "motion-graphic-section": "Motion & 3D Works — LIM",
             "ai-creator-section": "Personal AI Works — LIM",
-            "ai-builder-section": "AI Builder — LIM",
             "contact-section": "Contact — LIM",
             "case-techlove-section": "TECHLOVE 목견인기 — LIM",
             "case-wristbrace-section": "TECHLOVE 손목보호대 — LIM",
@@ -2538,7 +2485,7 @@
             "case-ambasa-section": "암바사 소셜 광고 — LIM",
             "case-georgia-coffee-section": "조지아 커피 키비주얼 — LIM"
         };
-        /* which sidebar nav item (by order: HOME, BRAND PROJECTS, MOTION & 3D, AI WORKS, AI BUILDER, CONTACT) should light up for a given section */
+        /* which sidebar nav item (by order: HOME, BRAND PROJECTS, MOTION & 3D, AI WORKS, CONTACT) should light up for a given section */
         var NAV_INDEX = {
             "intro-section": 0,
             "brand-concept-detail-section": 3,
@@ -2570,8 +2517,7 @@
             "case-plantlance-section": 2,
             "ai-creator-section": 3,
             "ai-detail-section": 3,
-            "ai-builder-section": 4,
-            "contact-section": 5
+            "contact-section": 4
         };
 
         function sectionFromHash() {
@@ -2716,7 +2662,6 @@
         function showMotionGraphic() { navigate("motion-graphic-section"); }
         function showBrandConcepts() { bcBack(true); }
         function showAiCreator() { navigate("ai-creator-section"); }
-        function showAiBuilder() { navigate("ai-builder-section"); }
         function showContact() { navigate("contact-section"); }
         function showCaseTechlove() { navigate("case-techlove-section"); }
         function showCaseWristbrace() { navigate("case-wristbrace-section"); }
@@ -3059,73 +3004,11 @@
                 if (window.ResizeObserver) new ResizeObserver(fit).observe(box); else window.addEventListener("resize", fit);
             });
         }
-        /* AI BUILDER page: for each item one "can do" line, short keywords, then the screen */
-        function aiShots(shots, name) {
-            return '<div class="ai-bd__shots">' + (shots || []).map(function (s) {
-                var alt = s.alt || name + " 화면";
-                return '<figure><button type="button" class="ai-bd__zoom" aria-label="' + aiEsc(alt) + ' 크게 보기">' +
-                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></button>' +
-                    (s.caption ? "<figcaption>" + aiEsc(s.caption) + "</figcaption>" : "") + "</figure>";
-            }).join("") + "</div>";
-        }
-        function aiOutputs(list, name, label, natural) {
-            if (!list || !list.length) return "";
-            /* a row of 5 portrait clips (+ wide films two columns wide) uses 5 columns, so the clips stay small */
-            var five = list.some(function (x) { return x.wide; });
-            return '<h4 class="ai-bd__label">' + aiEsc(label || "생성 결과물") + '</h4><div class="ai-bd__outputs' + (five ? " is-five" : "") + (natural ? " is-natural" : "") + '">' + list.map(function (s, i) {
-                var alt = s.alt || name + " 결과물 " + (i + 1);
-                /* video result: click-to-play, in place */
-                if (s.video) {
-                    var m = aiMedia({ src: s.src, poster: s.poster, w: s.w, h: s.h, title: s.title || alt }, true);
-                    return s.wide ? '<div class="ai-bd__wide">' + m + "</div>" : m;   /* wide = landscape film, two columns wide */
-                }
-                return '<button type="button" class="ai-bd__zoom" aria-label="' + aiEsc(alt) + ' 크게 보기">' +
-                    '<img src="' + aiEsc(s.src) + '" alt="' + aiEsc(alt) + '" width="' + s.w + '" height="' + s.h + '" loading="lazy" decoding="async"></button>';
-            }).join("") + "</div>";
-        }
-        function aiBullets(list, cls) {
-            return list && list.length ? '<ul class="' + (cls || "ai-bd__list") + '">' + list.map(function (k) { return "<li>" + aiEsc(k) + "</li>"; }).join("") + "</ul>" : "";
-        }
-        function aiBadge(status) { return status ? '<span class="ai-bd__badge' + (status === "구현" ? "" : " is-dev") + '">' + aiEsc(status) + "</span>" : ""; }
-        function renderAiBuilderPage() {
-            var B = window.AI_WORKS && window.AI_WORKS.builderPage, root = document.getElementById("aiBuilderPage");
-            if (!B || !root) return;
-            var html = '<div class="ai-creator-text"><h2>' + aiEsc(B.title) + "</h2>" +
-                (B.subtitle ? '<p class="ai-bd__sub">' + aiEsc(B.subtitle) + "</p>" : "") + "<p>" + aiEsc(B.intro) + "</p></div>";
-            /* shortcuts to each program */
-            html += '<nav class="ai-bd__jump" aria-label="프로그램 바로가기">' + B.tools.filter(function (t) { return t.anchor; }).map(function (t) {
-                return '<button type="button" data-goto="' + aiEsc(t.anchor) + '">' + aiEsc(t.short) + "</button>";
-            }).join("") + "</nav>";
-            /* main hub */
-            if (B.hub) html += '<section class="ai-bd__tool"><p class="ai-bd__no">' + aiEsc(B.hub.label || "") + "</p><h3>" + aiEsc(B.hub.name) + "</h3>" +
-                '<p class="ai-bd__lead">' + aiEsc(B.hub.lead) + "</p>" + aiBullets(B.hub.points) + aiShots(B.hub.shots, B.hub.name) + "</section>";
-            /* programs at a glance */
-            html += '<section class="ai-bd__tool"><h4 class="ai-bd__label ai-bd__label--first">주요 프로그램</h4><ul class="ai-bd__sum">' + B.tools.map(function (t) {
-                return "<li><strong>" + aiEsc(t.name) + "</strong>" + aiBadge(t.status) + aiBullets(t.uses) + "</li>";
-            }).join("") + "</ul></section>";
-            /* each program */
-            html += B.tools.map(function (t) {
-                return '<section class="ai-bd__tool" id="' + aiEsc(t.anchor || "") + '"><p class="ai-bd__no">' + aiEsc(t.app) + aiBadge(t.status) + "</p><h3>" + aiEsc(t.name) + "</h3>" +
-                    '<p class="ai-bd__lead">' + aiEsc(t.lead) + "</p>" +
-                    (t.caseLabel ? '<p class="ai-bd__case">' + aiEsc(t.caseLabel) + "</p>" : "") +
-                    (t.backHref ? '<p class="cx-rel"><a href="' + aiEsc(t.backHref) + '">' + aiEsc(t.backLabel) + " →</a></p>" : "") +
-                    (t.fill ? '<div class="cx-fill" data-fill="' + aiEsc(t.fill) + '"></div>' : "") +
-                    (t.note ? '<p class="ai-bd__note">' + aiEsc(t.note) + "</p>" : "") +
-                    (t.shots && t.shots.length ? '<h4 class="ai-bd__label">실제 실행 화면</h4>' + aiShots(t.shots, t.name) : "") +
-                    (t.steps ? '<h4 class="ai-bd__label">활용 방법</h4><ol class="ai-bd__steps">' + t.steps.map(function (x) { return "<li>" + aiEsc(x) + "</li>"; }).join("") + "</ol>" : "") +
-                    aiOutputs(t.outputs, t.name, "생성 결과물", t.natural) +
-                    aiOutputs(t.demo, t.name, "시연 영상") + "</section>";
-            }).join("");
-            if (B.fill) html += '<div class="cx-fill" data-fill="' + aiEsc(B.fill) + '"></div>';
-            root.innerHTML = html;
-            applyFill(root);
-        }
         /* top of a Read More page: the headline number with its representative reel, or one pick per series */
         function aiHighlight(rm) {
             var h = rm.highlight, out = "";
             if (h) {
                 out += '<section class="ai-rm__sec ai-rm__top3"><p class="ai-rm__stat">' + aiEsc(h.stat) + "</p><p>" + aiEsc(h.note) + "</p>" +
-                    (h.goto ? '<p class="cx-rel"><a href="#/ai-builder" data-goto="' + aiEsc(h.goto) + '">' + aiEsc(h.gotoLabel) + " →</a></p>" : "") +
                     (h.reel ? '<figure class="ai-rm__reel">' + aiMedia({ ig: h.reel, title: h.caption }) + "<figcaption>" + aiEsc(h.caption) + "</figcaption></figure>" : "") + "</section>";
             }
             if (rm.picks) {
@@ -3238,21 +3121,6 @@
 
         function initAiWorks() {
             renderAiWorks();
-            renderAiBuilderPage();
-            /* AI BUILDER: images open large on this page (shared lightbox), videos play in place */
-            var builder = document.getElementById("aiBuilderPage");
-            if (builder) builder.addEventListener("click", function (e) {
-                var play = e.target.closest(".ai-play");
-                if (play && play.tagName === "BUTTON") { aiMountVideo(play.closest(".ai-media")); return; }
-                var zoom = e.target.closest(".ai-bd__zoom");
-                if (!zoom) return;
-                var img = zoom.querySelector("img"), lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg");
-                if (!img || !lb || !lbImg) return;
-                lbImg.src = img.currentSrc || img.src;
-                lbImg.alt = img.alt || "";
-                lb.classList.remove("is-zoomed");
-                lb.hidden = false;
-            });
             ["aiWorks", "aiDetail"].forEach(function (rid) {
                 var root = document.getElementById(rid);
                 if (!root) return;
@@ -3393,13 +3261,6 @@
                 p.innerHTML = resume ? '<a class="home-btn" target="_blank" rel="noopener" href="' + encodeURI(resume) + '">이력서 보기</a>' : "";
             });
         }
-        /* [data-goto="id"]: scroll to a block, after a section change when it is a link */
-        document.addEventListener("click", function (e) {
-            var g = e.target.closest && e.target.closest("[data-goto]");
-            if (!g) return;
-            var id = g.getAttribute("data-goto");
-            setTimeout(function () { var t = document.getElementById(id); if (t) t.scrollIntoView({ block: "start" }); }, g.tagName === "A" ? 250 : 0);
-        });
         document.addEventListener("DOMContentLoaded", function () { applyFill(document); });
 
         /* ---------- Former GIFs: load and play only while on screen ---------- */
@@ -3517,7 +3378,6 @@
                     <li><a href="#/project-manager" onclick="showProjectManager(); return false;">BRAND PROJECTS</a></li>
                     <li><a href="#/motion-graphic" onclick="showMotionGraphic(); return false;">MOTION &amp; 3D</a></li>
                     <li><a href="#/ai-creator" onclick="showAiCreator(); return false;">AI WORKS</a></li>
-                    <li><a href="#/ai-builder" onclick="showAiBuilder(); return false;">AI BUILDER</a></li>
                     <li><a href="#/contact" onclick="showContact(); return false;">CONTACT</a></li>
                 </ul>
             </nav>
@@ -3612,11 +3472,6 @@
                             <h2 class="home-h">GENERATIVE AI</h2>
                             <p>생성형 AI를 활용해 이미지·영상 제작과 아이디어 탐색을 확장합니다.</p>
                             <a class="home-link" href="#/ai-creator" onclick="showAiCreator(); return false;">VIEW AI PROJECTS →</a>
-                        </div>
-                        <div class="route-item">
-                            <h2 class="home-h">AI BUILDER</h2>
-                            <p>콘텐츠 업무 흐름을 설계하고, 필요한 AI 도구를 직접 만들어 연결합니다.</p>
-                            <a class="home-link" href="#/ai-builder" onclick="showAiBuilder(); return false;">VIEW AI BUILDER →</a>
                         </div>
                     </section>
                 </div>
@@ -4267,7 +4122,6 @@
             <!-- AI WORKS: rendered from ai-works-data.js (window.AI_WORKS) -->
             <div class="ai-creator-section" id="aiWorks"></div>
             <div class="ai-detail-section" id="aiDetail"></div>
-            <div class="ai-builder-section" id="aiBuilderPage"></div>
             <div class="contact-section">
                 <div class="contact-text">
                     <h2>Contact</h2>
