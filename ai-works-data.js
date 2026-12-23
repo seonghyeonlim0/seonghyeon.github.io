@@ -120,7 +120,7 @@ window.AI_WORKS = {
                 category: "BEAUTY",
                 year: "2026",
                 noSeries: true,
-                plan: "생성형 AI로 제작한 뷰티 제품 광고 이미지와 숏폼, 필름입니다."
+                plan: "생성형 AI로 제작한 개인 작업입니다. 뷰티 제품 광고 이미지와 숏폼, 필름을 담았습니다."
             },
             cover: { title: "BEAUTY", poster: "cases/beauty/video-09.jpg", w: 720, h: 1280, still: true },   /* thumbnail on the main AI WORKS page */
             label: "BEAUTY",
