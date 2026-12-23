@@ -113,6 +113,56 @@ window.AI_WORKS = {
             ]
         },
         {
+            key: "beauty",
+            readMore: {   /* content of the Read More page card */
+                title: "BEAUTY",
+                subtitle: "뷰티 광고 이미지 · 영상",
+                category: "BEAUTY",
+                year: "2026",
+                noSeries: true,
+                plan: "생성형 AI로 제작한 뷰티 제품 광고 이미지와 숏폼, 필름입니다."
+            },
+            cover: { title: "BEAUTY", poster: "cases/beauty/video-09.jpg", w: 720, h: 1280, still: true },   /* thumbnail on the main AI WORKS page */
+            label: "BEAUTY",
+            title: "BEAUTY",
+            subgroups: [
+                {
+                    title: "IMAGE",
+                    fit: "natural",
+                    videos: [
+                        { title: "녹두 클렌징폼 세안", poster: "cases/beauty/design-10.webp", w: 1333, h: 2000, still: true },
+                        { title: "파스텔 톤 크림 모델 컷", poster: "cases/beauty/design-07.webp", w: 1350, h: 2000, still: true },
+                        { title: "베이지 톤 크림 모델 컷", poster: "cases/beauty/design-04.webp", w: 1350, h: 2000, still: true },
+                        { title: "블루 톤 크림 모델 컷", poster: "cases/beauty/design-08.webp", w: 1350, h: 2000, still: true },
+                        { title: "A LITTLE WONDER 튜브 포스터", poster: "cases/beauty/design-01.webp", w: 1350, h: 2000, still: true },
+                        { title: "Cool Quiet 튜브 포스터", poster: "cases/beauty/design-02.webp", w: 1350, h: 2000, still: true },
+                        { title: "A moment of stillness 튜브 포스터", poster: "cases/beauty/design-06.webp", w: 1350, h: 2000, still: true },
+                        { title: "창가 튜브 연출 컷", poster: "cases/beauty/design-03.webp", w: 1351, h: 2000, still: true },
+                        { title: "눈밭 펌프 용기 연출 컷", poster: "cases/beauty/design-05.webp", w: 1350, h: 2000, still: true }
+                    ]
+                },
+                {
+                    title: "SHORT-FORM",
+                    videos: [
+                        { title: "녹두 클렌징폼 세안", src: "cases/beauty/video-09.mp4", poster: "cases/beauty/video-09.jpg", w: 720, h: 1280 },
+                        { title: "크리스마스 로션 선물", src: "cases/beauty/video-05.mp4", poster: "cases/beauty/video-05.jpg", w: 720, h: 1280 },
+                        { title: "파스텔 톤 크림 모델", src: "cases/beauty/video-03.mp4", poster: "cases/beauty/video-03.jpg", w: 720, h: 1280 },
+                        { title: "블루 톤 크림 모델", src: "cases/beauty/video-02.mp4", poster: "cases/beauty/video-02.jpg", w: 720, h: 1280 },
+                        { title: "구름과 크림 용기", src: "cases/beauty/video-01.mp4", poster: "cases/beauty/video-01.jpg", w: 720, h: 1280 },
+                        { title: "눈밭 펌프 용기", src: "cases/beauty/video-04.mp4", poster: "cases/beauty/video-04.jpg", w: 720, h: 1280 }
+                    ]
+                },
+                {
+                    title: "FILM",
+                    fit: "wide",
+                    videos: [
+                        { title: "쿠션 필름", src: "cases/beauty/video-06.mp4", poster: "cases/beauty/video-06.jpg", w: 1280, h: 720 },
+                        { title: "LUNÉVE 브랜드 필름", src: "cases/beauty/brand-film.mp4", poster: "cases/beauty/brand-film.jpg", w: 1920, h: 1080 }
+                    ]
+                }
+            ]
+        },
+        {
             key: "concept-works",
             aliases: ["joseon-archive", "ai-experiments", "what-if", "stock", "experiments"],   /* old addresses that now open this page */
             readMore: {   /* content of the Read More page card */

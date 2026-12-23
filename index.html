@@ -2381,9 +2381,14 @@
         .contact-item .contact-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 0; min-width: 0; }
         .contact-item .contact-link { min-width: 0; overflow-wrap: anywhere; }
         @media (max-width: 640px) { .contact-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; } }
+        /* BEAUTY: images and wide films keep their own proportions */
+        .ai-detail-section .ai-rm__subgroup.is-natural .ai-cards .ai-media,
+        .ai-detail-section .ai-rm__subgroup.is-wide .ai-cards .ai-media { aspect-ratio: var(--ai-r); width: 100%; }
+        .ai-rm__subgroup.is-natural .ai-media > img { cursor: zoom-in; }
+        @media (max-width: 640px) { .ai-detail-section .ai-rm__subgroup.is-wide .ai-cards { grid-template-columns: minmax(0, 1fr); } }
     </style>
     <script src="portfolio-fill.js" defer></script>
-    <script src="ai-works-data.js?v=no-builder" defer></script>
+    <script src="ai-works-data.js?v=beauty1" defer></script>
     <script>
         var SECTIONS = [
             "intro-section",
@@ -3035,7 +3040,7 @@
             /* a group made of several experiments: each one gets its own heading, description and row of works */
             function aiOutput(x) {
                 var its = aiGroupItems(x, true);
-                return aiList(its, x.title ? 3 : aiMoreCols(its.length), its.length > 5 && !x.title, !!(x.videos && x.videos.length && x.videos.every(function (v) { return v.ig; })));
+                return aiList(its, x.fit === "wide" ? 2 : x.title ? 3 : aiMoreCols(its.length), its.length > 5 && !x.title, !!(x.videos && x.videos.length && x.videos.every(function (v) { return v.ig; })));
             }
             el.innerHTML = '<button class="case-back" type="button" data-ai-open="">' + D2.labels.back + "</button>" +
                 '<article class="ai-rm">' +
@@ -3050,7 +3055,7 @@
                     return '<a href="' + aiEsc(l.url) + '" target="_blank" rel="noopener noreferrer">' + aiEsc(l.label) + " ↗</a>";
                 }).join("") + "</p></section>" : "") +
                 '<section class="ai-rm__sec"><h3>' + (g.brandLab ? "SELECTED BRAND PROJECTS" : "OUTPUT") + "</h3>" + (g.brandLab ? '<p class="ai-rm__note">' + aiEsc(rm.brandNote || "") + "</p>" + bcListHtml() : "") + (g.brandLab ? "" : g.subgroups ? g.subgroups.map(function (sg, n) {
-                    return '<div class="ai-rm__subgroup"><p class="ai-rm__series">SERIES ' + (n < 9 ? "0" : "") + (n + 1) + "</p><h4>" + aiEsc(sg.title) + "</h4>" +
+                    return '<div class="ai-rm__subgroup' + (sg.fit ? " is-" + aiEsc(sg.fit) : "") + '">' + (rm.noSeries ? "" : '<p class="ai-rm__series">SERIES ' + (n < 9 ? "0" : "") + (n + 1) + "</p>") + "<h4>" + aiEsc(sg.title) + "</h4>" +
                         (sg.tagline ? '<p class="ai-rm__tag">' + aiEsc(sg.tagline) + "</p>" : "") +
                         (sg.plan ? "<p>" + aiEsc(sg.plan) + "</p>" : "") +
                         (sg.note ? '<p class="ai-rm__note">' + aiEsc(sg.note) + "</p>" : "") + aiOutput(sg) + "</div>";
@@ -3138,6 +3143,12 @@
                     var play = e.target.closest(".ai-play");
                     if (play && play.tagName === "BUTTON") {
                         aiMountVideo(play.closest(".ai-media"));
+                        return;
+                    }
+                    var still = e.target.closest("#aiDetail .ai-media:not([data-src]):not(.ai-media--ig) > img");
+                    if (still) {
+                        var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lightboxImg");
+                        if (lb && lbImg) { lbImg.hidden = false; lbImg.src = still.currentSrc || still.src; lbImg.alt = still.alt || ""; lb.classList.remove("is-zoomed"); lb.hidden = false; }
                         return;
                     }
                     var bc = e.target.closest("[data-bc-open]");
