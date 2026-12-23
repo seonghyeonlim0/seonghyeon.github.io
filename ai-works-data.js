@@ -61,7 +61,7 @@ window.AI_WORKS = {
             },
             performance: {   /* CONTENT PERFORMANCE of this account only */
                 stats: [
-                    { value: "150,000+", label: "범도령 계정 총 조회수 (릴스 합산)" },
+                    { value: "160,000+", label: "범도령 계정 총 조회수 (릴스 합산)" },
                     { value: "Organic", label: "광고비 없이 자연 유입 중심 운영" }
                 ],
                 links: [{ label: "범도령", url: "https://www.instagram.com/beomdoryeong/reels/" }]
@@ -73,8 +73,8 @@ window.AI_WORKS = {
                 { title: "맷돌", ig: "DfV7P55TyPE", views: "4.4만" },
                 { title: "활쏘기", ig: "Df4lHjDNBaL", views: "3.1만" },
                 { title: "소 끌기", ig: "DgfXNuuBU77", views: "1.5만" },
-                { title: "줄다리기", ig: "DgSfhFFt0NU", views: "5,495" },
-                { title: "말타기", ig: "DfqjckiN6ms", views: "4,405" },
+                { title: "줄다리기", ig: "DgSfhFFt0NU", views: "5,639" },
+                { title: "말타기", ig: "DfqjckiN6ms", views: "4,414" },
                 { title: "대장간", ig: "DfBV3QzTv1s", views: "4,344" }
             ]
         },
@@ -95,7 +95,7 @@ window.AI_WORKS = {
             },
             performance: {   /* CONTENT PERFORMANCE of this account only */
                 stats: [
-                    { value: "125,000+", label: "UNKL 계정 총 조회수 (릴스 합산)" },
+                    { value: "145,000+", label: "UNKL 계정 총 조회수 (릴스 합산)" },
                     { value: "Organic", label: "광고비 없이 자연 유입 중심 운영" }
                 ],
                 links: [{ label: "UNKL", url: "https://www.instagram.com/unkl.ush/reels/" }]
@@ -105,11 +105,11 @@ window.AI_WORKS = {
             title: "UNKL&ANTY",
             videos: [
                 { title: "HOLD ON TIGHT!", ig: "DfcIcjPPo56", views: "2.6만" },
+                { title: "DON'T LET GO!", ig: "DhIl46BvUYy", views: "2.4만" },
                 { title: "BELLY NOT INCLUDED", ig: "DfW-216PppW", views: "2.3만" },
                 { title: "GIVE IT BACK!", ig: "DgfZHMHvL3G", views: "1.7만" },
                 { title: "ALMOST MADE IT!", ig: "DfhSAaXPUWT", views: "1.2만" },
-                { title: "SNACKS GONE WILD!", ig: "Df2M6FrP8yX", views: "1.1만" },
-                { title: "BUBBLE TROUBLE!", ig: "DgaPki6vaan", views: "5,842" }
+                { title: "SNACKS GONE WILD!", ig: "Df2M6FrP8yX", views: "1.1만" }
             ]
         },
         {
