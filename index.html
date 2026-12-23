@@ -2371,6 +2371,16 @@
         .cx .mo-group { margin: 22px 0 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
         .cx .mo-group:first-child { margin-top: 0; }
         .case-section.cx.mo .case-media { margin: 0 auto; }
+        /* Contact: one labelled line per channel, without any lines or outlines */
+        .contact-section .contact-list, .contact-section .contact-item { border: 0; }
+        .contact-section .contact-link { border: 0; text-decoration: none; }
+        .contact-section .copy-btn { border: 0; background: var(--card); }
+        .contact-list { margin: 14px 0 0; }
+        .contact-item { display: grid; grid-template-columns: 90px minmax(0, 1fr); align-items: center; gap: 16px; padding: 14px 0; }
+        .contact-item dt { font-size: 12px; letter-spacing: 0.14em; color: var(--muted); }
+        .contact-item .contact-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; margin: 0; min-width: 0; }
+        .contact-item .contact-link { min-width: 0; overflow-wrap: anywhere; }
+        @media (max-width: 640px) { .contact-item { grid-template-columns: minmax(0, 1fr); gap: 6px; padding: 16px 0; } }
     </style>
     <script src="portfolio-fill.js" defer></script>
     <script src="ai-works-data.js?v=no-builder" defer></script>
@@ -4125,9 +4135,16 @@
             <div class="contact-section">
                 <div class="contact-text">
                     <h2>Contact</h2>
-                    <p class="contact-row"><a class="contact-link" href="mailto:seonghyeonlim0@gmail.com"><strong>seonghyeonlim0@gmail.com</strong></a><button class="copy-btn" type="button" data-copy="seonghyeonlim0@gmail.com" aria-label="이메일 주소 복사">COPY</button></p>
-                    <p>전화</p>
-                    <p class="contact-row"><a class="contact-link" href="tel:+821020124511"><strong>+82 10-2012-4511</strong></a><button class="copy-btn" type="button" data-copy="+82 10-2012-4511" aria-label="전화번호 복사">COPY</button></p>
+                    <dl class="contact-list">
+                        <div class="contact-item">
+                            <dt>EMAIL</dt>
+                            <dd class="contact-row"><a class="contact-link" href="mailto:seonghyeonlim0@gmail.com"><strong>seonghyeonlim0@gmail.com</strong></a><button class="copy-btn" type="button" data-copy="seonghyeonlim0@gmail.com" aria-label="이메일 주소 복사">COPY</button></dd>
+                        </div>
+                        <div class="contact-item">
+                            <dt>PHONE</dt>
+                            <dd class="contact-row"><a class="contact-link" href="tel:+821020124511"><strong>+82 10-2012-4511</strong></a><button class="copy-btn" type="button" data-copy="+82 10-2012-4511" aria-label="전화번호 복사">COPY</button></dd>
+                        </div>
+                    </dl>
                     <p class="home-resume" data-resume hidden></p>
                 </div>
             </div>
