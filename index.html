@@ -962,7 +962,8 @@
             gap: 14px;
         }
         .case-nf .nf-media > img,
-        .case-nf .nf-media > video {
+        .case-nf .nf-media > video,
+        .case-nf .nf-media > .vfs {
             grid-column: span 3;
             display: block;
             width: 100%;
@@ -971,7 +972,7 @@
             border-radius: 8px;
             background: #000;
         }
-        .case-nf .nf-media > .is-lead { grid-column: span 6; }
+        .case-nf .nf-media > .is-lead, .case-nf .nf-media > .vfs.is-lead { grid-column: span 6; }
         .case-nf .nf-media > .is-third { grid-column: span 2; }
 
         .case-nf .brief-row.nf-outcome { margin-top: clamp(32px, 4.4vw, 52px); }
@@ -1009,6 +1010,7 @@
             .case-nf .nf-fields dd { margin-bottom: 10px; }
             .case-nf .nf-media > img,
             .case-nf .nf-media > video,
+            .case-nf .nf-media > .vfs,
             .case-nf .nf-media > .is-third { grid-column: span 6; }
         }
         .about-text h2, .contact-text h2, .project-manager-text h2,
@@ -2326,6 +2328,8 @@
         .cx-fig--narrow { max-width: 340px; }
         .cx-out + .nf-camp, .cx-out + .cx-row, .cx-out + .cx-fig { margin-top: 22px; }
         .cx-out > video { max-width: 640px; max-height: 70vh; margin: 0 auto; }
+        .cx-out > .vfs { max-width: 640px; margin: 0 auto; }
+        .cx-out > .vfs > video { max-height: 70vh; }
         .cx-note { margin: 8px 0 0; font-size: 12.5px; color: var(--faint); }
         .cx-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; margin: 24px 0 0; padding: 18px 20px; background: var(--card); border-radius: 12px; }
         .cx-facts dt { font-size: 11px; letter-spacing: 0.1em; color: var(--muted); }
@@ -2386,6 +2390,21 @@
         .ai-detail-section .ai-rm__subgroup.is-wide .ai-cards .ai-media { aspect-ratio: var(--ai-r); width: 100%; }
         .ai-rm__subgroup.is-natural .ai-media > img { cursor: zoom-in; }
         @media (max-width: 640px) { .ai-detail-section .ai-rm__subgroup.is-wide .ai-cards { grid-template-columns: minmax(0, 1fr); } }
+        /* Read More pages use the full column instead of shrinking to their content */
+        .ai-detail-section { width: 100%; max-width: 980px; }
+        /* full-screen button on every video */
+        .vfs { display: block; position: relative; min-width: 0; break-inside: avoid; }
+        .vfs-btn {
+            position: absolute; top: 8px; right: 8px; z-index: 3;
+            width: 34px; height: 34px; padding: 0; border: 0; border-radius: 8px;
+            background: rgba(0, 0, 0, 0.55); color: #fff; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .vfs-btn:hover { background: rgba(0, 0, 0, 0.8); }
+        .vfs-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+        .vfs-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        video:fullscreen { object-fit: contain !important; aspect-ratio: auto !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; background: #000 !important; }
+        video:-webkit-full-screen { object-fit: contain !important; aspect-ratio: auto !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; background: #000 !important; }
     </style>
     <script src="portfolio-fill.js" defer></script>
     <script src="ai-works-data.js?v=beauty1" defer></script>
@@ -3283,6 +3302,49 @@
             });
         }
         document.addEventListener("DOMContentLoaded", function () { applyFill(document); });
+
+        /* ---------- Full-screen button: added to every video, including ones rendered later ---------- */
+        function addFullButton(v) {
+            if (v.__full || v.id === "lightboxVideo") return;
+            v.__full = true;
+            var box = v.parentElement;
+            if (!box.classList.contains("ai-media")) {
+                box = document.createElement("span");
+                box.className = "vfs" + (v.classList.contains("is-lead") ? " is-lead" : "");
+                v.parentNode.insertBefore(box, v);
+                var playing = !v.paused;
+                box.appendChild(v);
+                if (playing) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            }
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "vfs-btn";
+            b.setAttribute("aria-label", "전체 화면으로 보기");
+            b.title = "전체 화면";
+            b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg>';
+            b.addEventListener("click", function (e) {
+                e.preventDefault(); e.stopPropagation();
+                var go = v.requestFullscreen || v.webkitRequestFullscreen || v.webkitEnterFullscreen;
+                if (!v.classList.contains("gifv")) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+                if (go) { var r = go.call(v); if (r && r.catch) r.catch(function () {}); }
+            });
+            box.appendChild(b);
+        }
+        function initFullButtons() {
+            document.querySelectorAll(".content video").forEach(addFullButton);
+            var content = document.querySelector(".content");
+            if (!content || !window.MutationObserver) return;
+            new MutationObserver(function (list) {
+                list.forEach(function (m) {
+                    m.addedNodes.forEach(function (n) {
+                        if (n.nodeType !== 1) return;
+                        if (n.tagName === "VIDEO") addFullButton(n);
+                        else n.querySelectorAll("video").forEach(addFullButton);
+                    });
+                });
+            }).observe(content, { childList: true, subtree: true });
+        }
+        document.addEventListener("DOMContentLoaded", initFullButtons);
 
         /* ---------- Former GIFs: load and play only while on screen ---------- */
         function initLoopVideos() {
